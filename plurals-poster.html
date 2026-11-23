@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    width: 1240px;
+    height: 1754px;
+    font-family: 'Segoe UI', 'Trebuchet MS', Verdana, sans-serif;
+    background: #fdf6ec;
+    padding: 46px 54px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .rules {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+  }
+  /* decorative dots */
+  .dot { position: absolute; border-radius: 50%; opacity: .5; }
+
+  .title {
+    text-align: center;
+    margin-bottom: 8px;
+  }
+  .title h1 {
+    font-size: 52px;
+    color: #2b3a55;
+    letter-spacing: 1px;
+  }
+  .title h1 .hl { color: #f2542d; }
+  .title p {
+    font-size: 24px;
+    color: #6b7a99;
+    margin-top: 6px;
+  }
+  .ribbon {
+    width: 340px; height: 8px; border-radius: 4px;
+    margin: 14px auto 30px;
+    background: linear-gradient(90deg,#f2542d,#ffb703,#4d96ff);
+  }
+
+  .rule {
+    border-radius: 26px;
+    padding: 34px 36px 38px;
+    position: relative;
+    box-shadow: 0 6px 18px rgba(43,58,85,.10);
+  }
+  .rule-a { background: #e8f3ff; border: 3px solid #bcd8f7; }
+  .rule-b { background: #fff4e0; border: 3px solid #ffdba1; }
+  .rule-c { background: #fdeaea; border: 3px solid #f7bcbc; }
+
+  .badge {
+    position: absolute;
+    top: -24px; left: 32px;
+    width: 56px; height: 56px;
+    border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 32px; font-weight: 800; color: #fff;
+    box-shadow: 0 4px 10px rgba(0,0,0,.18);
+  }
+  .badge-a { background: #4d96ff; }
+  .badge-b { background: #ff9f1c; }
+  .badge-c { background: #f2542d; }
+
+  .rule h2 {
+    font-size: 31px;
+    color: #2b3a55;
+    margin: 6px 0 18px 70px;
+    line-height: 1.25;
+  }
+  .rule h2 .end { color: #f2542d; font-weight: 800; }
+  .rule h2 .arrow { color: #f2542d; font-weight: 800; padding: 0 6px; }
+
+  table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 14px 0;
+    text-align: center;
+  }
+  th {
+    font-size: 26px;
+    padding: 10px 0;
+    border-radius: 12px;
+    letter-spacing: .5px;
+  }
+  .th-s { background: #ffd9a1; color: #b3541e; }
+  .th-p { background: #ff8c5a; color: #fff; }
+  td {
+    font-size: 30px;
+    padding: 10px 0 4px;
+    color: #2b3a55;
+    font-weight: 600;
+  }
+  td .add { color: #f2542d; font-weight: 800; }
+  .pic { font-size: 58px; line-height: 1; padding-bottom: 2px; }
+  .caption { font-size: 21px; color: #6b7a99; font-weight: 400; }
+
+  .but-row {
+    display: flex; align-items: center; justify-content: center;
+    gap: 26px; margin-top: 14px;
+  }
+  .but {
+    font-size: 30px; font-weight: 800; color: #f2542d;
+    background: #fff; border: 3px dashed #ff9f1c;
+    border-radius: 40px; padding: 4px 26px;
+  }
+  .mini-table { border-collapse: separate; border-spacing: 8px 0; }
+  .mini-table th { font-size: 22px; padding: 6px 20px; }
+  .mini-table td { font-size: 27px; padding: 6px 20px 2px; }
+
+  .footer {
+    text-align: center;
+    font-size: 21px;
+    color: #8fa0bd;
+    padding-top: 8px;
+  }
+</style>
+</head>
+<body>
+  <div class="dot" style="width:90px;height:90px;background:#ffd166;top:60px;left:-30px"></div>
+  <div class="dot" style="width:60px;height:60px;background:#4d96ff;top:120px;right:40px"></div>
+  <div class="dot" style="width:70px;height:70px;background:#f2542d;bottom:140px;left:30px"></div>
+  <div class="dot" style="width:50px;height:50px;background:#06d6a0;bottom:80px;right:90px"></div>
+
+  <div class="title">
+    <h1>🐧 Plural Nouns <span class="hl">· Множественное число</span></h1>
+    <p>Как из одного сделать много?</p>
+  </div>
+  <div class="ribbon"></div>
+
+  <div class="rules">
+  <!-- RULE A -->
+  <div class="rule rule-a">
+    <div class="badge badge-a">A</div>
+    <h2>Большинство слов → просто добавляем <span class="end">-s</span></h2>
+    <table>
+      <tr>
+        <th class="th-s">Singular · один</th>
+        <th class="th-p">Plural · много</th>
+      </tr>
+      <tr>
+        <td><div class="pic">🐧</div>one penguin</td>
+        <td><div class="pic">🐧🐧</div>two penguin<span class="add">s</span></td>
+      </tr>
+      <tr>
+        <td><div class="pic">📖</div>one book</td>
+        <td><div class="pic">📖📖</div>two book<span class="add">s</span></td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- RULE B -->
+  <div class="rule rule-b">
+    <div class="badge badge-b">B</div>
+    <h2>согласная + <span class="end">y</span> <span class="arrow">→</span> <span class="end">-ies</span> &nbsp;&nbsp;НО&nbsp;&nbsp; гласная (a,e,i,o,u) + y <span class="arrow">→</span> <span class="end">-s</span></h2>
+    <div class="but-row">
+      <table class="mini-table">
+        <tr><th class="th-s">Singular</th><th class="th-p">Plural</th></tr>
+        <tr><td>👶 bab<span class="add">y</span></td><td>bab<span class="add">ies</span></td></tr>
+        <tr><td>🍓 strawberr<span class="add">y</span></td><td>strawberr<span class="add">ies</span></td></tr>
+      </table>
+      <div class="but">BUT · НО</div>
+      <table class="mini-table">
+        <tr><th class="th-s">Singular</th><th class="th-p">Plural</th></tr>
+        <tr><td>👦 bo<span class="add">y</span></td><td>boy<span class="add">s</span></td></tr>
+        <tr><td>☀️ da<span class="add">y</span></td><td>day<span class="add">s</span></td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- RULE C -->
+  <div class="rule rule-c">
+    <div class="badge badge-c">C</div>
+    <h2>слово оканчивается на <span class="end">s, ss, sh, ch, x, o</span> <span class="arrow">→</span> <span class="end">-es</span></h2>
+    <table>
+      <tr>
+        <th class="th-s">Singular</th>
+        <th class="th-p">Plural</th>
+        <th class="th-s">Singular</th>
+        <th class="th-p">Plural</th>
+      </tr>
+      <tr>
+        <td>🚌 bu<span class="add">s</span></td><td>bus<span class="add">es</span></td>
+        <td>⛪ chur<span class="add">ch</span></td><td>church<span class="add">es</span></td>
+      </tr>
+      <tr>
+        <td>🥛 gla<span class="add">ss</span></td><td>glass<span class="add">es</span></td>
+        <td>📦 bo<span class="add">x</span></td><td>box<span class="add">es</span></td>
+      </tr>
+      <tr>
+        <td>🌿 bu<span class="add">sh</span></td><td>bush<span class="add">es</span></td>
+        <td>🍅 tomat<span class="add">o</span></td><td>tomato<span class="add">es</span></td>
+      </tr>
+    </table>
+  </div>
+  </div>
+
+  <div class="footer">⭐ Повтори правило — и ты звезда английского! ⭐</div>
+</body>
+</html>
