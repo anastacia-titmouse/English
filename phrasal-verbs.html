@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ru" class="h-full bg-slate-50">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phrasal verbs with GET - Карточки</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .card-scene {
+            perspective: 1200px;
+        }
+        .card-inner {
+            transform-style: preserve-3d;
+            transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1);
+        }
+        .card-inner.flipped {
+            transform: rotateY(180deg);
+        }
+        .card-face {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        .card-back {
+            transform: rotateY(180deg);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased text-slate-800 h-full flex flex-col selection:bg-brand-500 selection:text-white">
+
+    <!-- Sticky Header with Score Tracker -->
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-xl bg-brand-600 flex items-center justify-center text-white shadow-md shadow-brand-500/20">
+                    <i class="fa-solid fa-comments text-lg"></i>
+                </div>
+                <div>
+                    <h1 class="font-bold text-lg text-slate-900 leading-tight">Phrasal verbs: GET</h1>
+                    <p class="text-xs text-slate-500">Карточки: фразовый глагол → перевод</p>
+                </div>
+            </div>
+
+            <!-- Score Board -->
+            <div class="flex items-center gap-3 sm:gap-4">
+                <div class="flex items-center gap-2 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-xl">
+                    <i class="fa-solid fa-check text-emerald-600"></i>
+                    <span class="font-extrabold text-emerald-700" id="known-val">0</span>
+                </div>
+                <div class="flex items-center gap-2 bg-rose-50 border border-rose-200 px-3 py-1.5 rounded-xl">
+                    <i class="fa-solid fa-xmark text-rose-600"></i>
+                    <span class="font-extrabold text-rose-700" id="wrong-val">0</span>
+                </div>
+                <div class="flex items-center gap-2 bg-slate-100 border border-slate-200 px-3 py-1.5 rounded-xl">
+                    <i class="fa-solid fa-cards-blank text-slate-500"></i>
+                    <span class="font-extrabold text-slate-700" id="left-val">13</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-8 flex flex-col items-center gap-8">
+
+        <!-- Question under the header -->
+        <div class="flex items-center gap-3 bg-white border border-slate-200 rounded-2xl shadow-sm px-6 py-4">
+            <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-question"></i>
+            </div>
+            <div>
+                <div class="text-xl sm:text-2xl font-extrabold text-slate-900">Что это значит?</div>
+                <div class="text-xs text-slate-400 font-medium">Прочитай фразовый глагол, скажи перевод — и переверни карточку</div>
+            </div>
+        </div>
+
+        <!-- Card -->
+        <div id="card-zone" class="w-full max-w-lg">
+            <div class="card-scene w-full h-80 sm:h-96 cursor-pointer select-none" id="card-scene" title="Нажми, чтобы перевернуть">
+                <div class="card-inner relative w-full h-full" id="card-inner">
+
+                    <!-- Front: phrasal verb -->
+                    <div class="card-face absolute inset-0 bg-white rounded-3xl border border-slate-200 shadow-lg flex flex-col items-center justify-center gap-4 p-8">
+                        <span class="text-xs font-bold uppercase tracking-widest text-slate-400">Phrasal verb</span>
+                        <div class="text-4xl sm:text-5xl font-extrabold text-center text-slate-900" id="front-verb">get together</div>
+                        <div class="text-sm text-slate-400 font-medium text-center" id="front-hint"></div>
+                        <div class="flex items-center gap-2 text-sm text-slate-400 font-medium mt-2">
+                            <i class="fa-solid fa-hand-pointer"></i>
+                            <span>Нажми на карточку, чтобы проверить себя</span>
+                        </div>
+                    </div>
+
+                    <!-- Back: translation -->
+                    <div class="card-face card-back absolute inset-0 bg-gradient-to-br from-brand-600 to-indigo-700 rounded-3xl shadow-lg flex flex-col items-center justify-center gap-4 p-8 text-white">
+                        <div class="text-xs font-bold uppercase tracking-widest text-brand-100">Перевод</div>
+                        <div class="text-3xl sm:text-4xl font-extrabold text-center" id="back-translation"></div>
+                        <div class="text-sm text-brand-100 font-medium text-center italic" id="back-example"></div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Controls: front state -->
+        <div id="controls-front" class="flex flex-col items-center gap-3">
+            <button onclick="flipCard()" class="px-8 py-3.5 bg-brand-600 hover:bg-brand-700 text-white font-bold text-base rounded-2xl shadow-lg shadow-brand-500/30 transition hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0">
+                <i class="fa-solid fa-rotate me-2"></i>Показать перевод
+            </button>
+            <p class="text-xs text-slate-400">или нажми <b>Пробел</b></p>
+        </div>
+
+        <!-- Controls: back state (self-check) -->
+        <div id="controls-back" class="hidden flex-col items-center gap-3">
+            <p class="text-sm font-semibold text-slate-600">Ты вспомнил правильно?</p>
+            <div class="flex gap-4">
+                <button onclick="markWrong()" class="px-6 py-3.5 bg-rose-500 hover:bg-rose-600 text-white font-bold text-base rounded-2xl shadow-lg shadow-rose-500/30 transition hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0">
+                    <i class="fa-solid fa-xmark me-2"></i>Не знал
+                </button>
+                <button onclick="markKnown()" class="px-6 py-3.5 bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-base rounded-2xl shadow-lg shadow-emerald-500/30 transition hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0">
+                    <i class="fa-solid fa-check me-2"></i>Знал!
+                </button>
+            </div>
+            <p class="text-xs text-slate-400"><b>←</b> не знал · <b>→</b> знал</p>
+        </div>
+
+        <!-- Summary -->
+        <div id="summary" class="hidden w-full max-w-lg bg-white rounded-3xl border border-slate-200 shadow-lg p-8 text-center">
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl mb-4">
+                <i class="fa-solid fa-star"></i>
+            </div>
+            <h2 class="text-2xl font-extrabold text-slate-900 mb-2">Отличная работа! ⭐</h2>
+            <p class="text-slate-600 mb-6" id="summary-text"></p>
+            <button onclick="restart()" class="px-8 py-3.5 bg-brand-600 hover:bg-brand-700 text-white font-bold text-base rounded-2xl shadow-lg shadow-brand-500/30 transition hover:shadow-xl active:translate-y-0">
+                <i class="fa-solid fa-rotate-right me-2"></i>Начать заново
+            </button>
+        </div>
+
+        <!-- Bottom controls -->
+        <div class="flex gap-3">
+            <button onclick="restart()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm rounded-xl transition active:scale-95">
+                <i class="fa-solid fa-shuffle me-2"></i>Перемешать заново
+            </button>
+        </div>
+
+        <!-- Rule reminder -->
+        <div class="w-full max-w-lg bg-white rounded-3xl border border-slate-200 shadow-sm p-6">
+            <div class="flex items-center gap-2 mb-3">
+                <i class="fa-solid fa-lightbulb text-amber-500"></i>
+                <span class="font-bold text-slate-900">Помни!</span>
+            </div>
+            <p class="text-sm text-slate-600 leading-relaxed">
+                Один и тот же фразовый глагол может иметь <b>несколько значений</b> — смотри на контекст.
+                Например, <b>get on with</b> значит и «ладить с кем-то» (<i>I get on with my boss</i>),
+                и «продолжать работу» (<i>I must get on with my work</i>).
+            </p>
+        </div>
+
+    </main>
+
+    <script>
+        const CARDS = [
+            { verb: 'get together', hint: '(often + with)', translation: 'собираться, встречаться', example: "It's nice to get together with friends." },
+            { verb: 'get on', hint: '(+ with) · про людей', translation: 'ладить с кем-то', example: 'Do you get on with your neighbours?' },
+            { verb: 'get on', hint: '(+ with) · про работу', translation: 'продолжать (работу, дело)', example: 'I must get on with my work.' },
+            { verb: 'get behind', hint: '(+ with)', translation: 'отставать (с работой, платежами)', example: 'I got behind with my work because of the Internet.' },
+            { verb: 'get sth over with', hint: '', translation: 'покончить с чем-то неприятным', example: "Let's get this meeting over with." },
+            { verb: 'get away', hint: '', translation: 'уйти, вырваться, уехать', example: "We'll never get away before the rush hour." },
+            { verb: "can't / couldn't get over sth", hint: '', translation: 'не может прийти в себя от удивления, не может поверить', example: "I can't get over how little work she does!" },
+            { verb: 'get away with sth / doing sth', hint: 'значение 1', translation: 'сойти с рук (безнаказанно)', example: 'He gets away with doing so little work.' },
+            { verb: 'get away with (doing) sth', hint: 'значение 2 · разг.', translation: 'обойтись (без чего-то), выкрутиться', example: 'Can I get away with not using any handouts?' },
+            { verb: 'get by', hint: '', translation: 'сводить концы с концами, перебиваться', example: 'I get by with a bit of help from my parents.' },
+            { verb: 'get around / round', hint: 'значение 1', translation: 'обойти (проблему, правило)', example: "We'll get round the problem somehow." },
+            { verb: 'get around / round to', hint: 'значение 2', translation: 'наконец собраться, найти время', example: "I haven't got round to it yet, but I'll do it after lunch." },
+            { verb: 'get at', hint: '', translation: 'клонить, намекать', example: 'What are you getting at?' }
+        ];
+
+        let deck = [];
+        let flipped = false;
+        let known = 0, wrong = 0;
+
+        const cardScene = document.getElementById('card-scene');
+        const cardInner = document.getElementById('card-inner');
+        const frontVerb = document.getElementById('front-verb');
+        const frontHint = document.getElementById('front-hint');
+        const backTranslation = document.getElementById('back-translation');
+        const backExample = document.getElementById('back-example');
+        const controlsFront = document.getElementById('controls-front');
+        const controlsBack = document.getElementById('controls-back');
+        const summary = document.getElementById('summary');
+        const cardZone = document.getElementById('card-zone');
+
+        function shuffle(arr) {
+            const a = arr.slice();
+            for (let i = a.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [a[i], a[j]] = [a[j], a[i]];
+            }
+            return a;
+        }
+
+        function updateScore() {
+            document.getElementById('known-val').textContent = known;
+            document.getElementById('wrong-val').textContent = wrong;
+            document.getElementById('left-val').textContent = deck.length;
+        }
+
+        function showCard() {
+            const card = deck[0];
+            frontVerb.textContent = card.verb;
+            frontHint.textContent = card.hint;
+            backTranslation.textContent = card.translation;
+            backExample.textContent = card.example;
+            flipped = false;
+            cardInner.classList.remove('flipped');
+            controlsFront.classList.remove('hidden');
+            controlsFront.classList.add('flex');
+            controlsBack.classList.add('hidden');
+            controlsBack.classList.remove('flex');
+            updateScore();
+        }
+
+        function flipCard() {
+            if (deck.length === 0) return;
+            flipped = !flipped;
+            cardInner.classList.toggle('flipped', flipped);
+            if (flipped) {
+                controlsFront.classList.add('hidden');
+                controlsFront.classList.remove('flex');
+                controlsBack.classList.remove('hidden');
+                controlsBack.classList.add('flex');
+            } else {
+                controlsFront.classList.remove('hidden');
+                controlsFront.classList.add('flex');
+                controlsBack.classList.add('hidden');
+                controlsBack.classList.remove('flex');
+            }
+        }
+
+        function nextCard() {
+            deck.shift();
+            if (deck.length === 0) {
+                cardZone.classList.add('hidden');
+                controlsFront.classList.add('hidden');
+                controlsFront.classList.remove('flex');
+                controlsBack.classList.add('hidden');
+                controlsBack.classList.remove('flex');
+                summary.classList.remove('hidden');
+                const total = known + wrong;
+                document.getElementById('summary-text').textContent =
+                    `Ты вспомнил ${known} из ${total} карточек. ` +
+                    (wrong === 0 ? 'Идеально! You are a star! ⭐' : 'Перемешай колоду и повтори ещё раз!');
+                updateScore();
+            } else {
+                cardInner.classList.remove('flipped');
+                setTimeout(showCard, 200);
+            }
+        }
+
+        function markKnown() { known++; nextCard(); }
+        function markWrong() { wrong++; nextCard(); }
+
+        function restart() {
+            deck = shuffle(CARDS);
+            known = 0;
+            wrong = 0;
+            cardZone.classList.remove('hidden');
+            summary.classList.add('hidden');
+            showCard();
+        }
+
+        cardScene.addEventListener('click', flipCard);
+
+        document.addEventListener('keydown', (e) => {
+            if (e.code === 'Space') {
+                e.preventDefault();
+                flipCard();
+            } else if (flipped && e.code === 'ArrowRight') {
+                markKnown();
+            } else if (flipped && e.code === 'ArrowLeft') {
+                markWrong();
+            }
+        });
+
+        restart();
+    </script>
+</body>
+</html>
