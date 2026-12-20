@@ -44,6 +44,23 @@
             background-color: #fef2f2 !important;
             color: #b91c1c !important;
         }
+        .fc-scene {
+            perspective: 1200px;
+        }
+        .fc-inner {
+            transform-style: preserve-3d;
+            transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1);
+        }
+        .fc-inner.flipped {
+            transform: rotateY(180deg);
+        }
+        .fc-face {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        .fc-back {
+            transform: rotateY(180deg);
+        }
         .correct-badge {
             display: inline-flex;
             align-items: center;
@@ -89,7 +106,7 @@
         <div class="text-center mb-8">
             <p class="text-sm font-bold text-brand-600 uppercase tracking-wider mb-2">Vocabulary</p>
             <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mb-3">Crimes and Criminals</h2>
-            <p class="text-slate-600 max-w-2xl mx-auto text-sm sm:text-base">Изучи таблицу, а потом соотнеси каждую ситуацию (A–P) с названием преступления (1–16).</p>
+            <p class="text-slate-600 max-w-2xl mx-auto text-sm sm:text-base">Изучи таблицу, повтори лексику по карточкам, а потом выполни задания: соотнеси ситуации с преступлениями (A) и вставь слова в пропуски (B).</p>
         </div>
 
         <!-- Vocabulary chart -->
@@ -127,6 +144,98 @@
                         <tr><td class="py-2 pr-3 text-slate-400 font-semibold">16</td><td class="py-2 pr-3 font-bold text-slate-800">vandalism <span class="text-slate-400 font-normal text-xs">/ˈvændəlɪzəm/</span></td><td class="py-2 pr-3">vandal</td><td class="py-2">vandalize</td></tr>
                     </tbody>
                 </table>
+            </div>
+        </section>
+
+        <!-- FLASHCARDS: all vocabulary -->
+        <section class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm mb-8">
+            <div class="mb-6 pb-4 border-b border-slate-100 text-center">
+                <span class="inline-block px-3 py-1 bg-brand-50 text-brand-700 rounded-lg text-xs font-bold tracking-wide uppercase mb-1">Карточки</span>
+                <h2 class="text-xl font-bold text-slate-900">Вся лексика раздела</h2>
+                <p class="text-xs text-slate-400 mt-1">Прочитай слово, скажи перевод — и переверни карточку (клик или <b>Пробел</b>)</p>
+            </div>
+
+            <!-- Score chips -->
+            <div class="flex items-center justify-center gap-3 sm:gap-4 mb-6">
+                <div class="flex items-center gap-2 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-xl">
+                    <i class="fa-solid fa-check text-emerald-600"></i>
+                    <span class="font-extrabold text-emerald-700" id="fc-known-val">0</span>
+                </div>
+                <div class="flex items-center gap-2 bg-rose-50 border border-rose-200 px-3 py-1.5 rounded-xl">
+                    <i class="fa-solid fa-xmark text-rose-600"></i>
+                    <span class="font-extrabold text-rose-700" id="fc-wrong-val">0</span>
+                </div>
+                <div class="flex items-center gap-2 bg-slate-100 border border-slate-200 px-3 py-1.5 rounded-xl">
+                    <i class="fa-solid fa-cards-blank text-slate-500"></i>
+                    <span class="font-extrabold text-slate-700" id="fc-left-val">34</span>
+                </div>
+            </div>
+
+            <!-- Card -->
+            <div id="fc-card-zone" class="w-full max-w-lg mx-auto">
+                <div class="fc-scene w-full h-72 sm:h-80 cursor-pointer select-none" id="fc-scene" title="Нажми, чтобы перевернуть">
+                    <div class="fc-inner relative w-full h-full" id="fc-inner">
+
+                        <!-- Front: English word -->
+                        <div class="fc-face absolute inset-0 bg-white rounded-3xl border border-slate-200 shadow-lg flex flex-col items-center justify-center gap-3 p-8">
+                            <span class="text-xs font-bold uppercase tracking-widest text-brand-600 bg-brand-50 px-3 py-1 rounded-full" id="fc-front-group"></span>
+                            <div class="text-3xl sm:text-4xl font-extrabold text-center text-slate-900" id="fc-front-word"></div>
+                            <div class="text-sm text-slate-400 font-medium text-center" id="fc-front-hint"></div>
+                            <div class="flex items-center gap-2 text-sm text-slate-400 font-medium mt-2">
+                                <i class="fa-solid fa-hand-pointer"></i>
+                                <span>Нажми, чтобы проверить себя</span>
+                            </div>
+                        </div>
+
+                        <!-- Back: translation -->
+                        <div class="fc-face fc-back absolute inset-0 bg-gradient-to-br from-brand-600 to-indigo-700 rounded-3xl shadow-lg flex flex-col items-center justify-center gap-3 p-8 text-white">
+                            <div class="text-xs font-bold uppercase tracking-widest text-brand-100">Перевод</div>
+                            <div class="text-2xl sm:text-3xl font-extrabold text-center" id="fc-back-translation"></div>
+                            <div class="text-sm text-brand-100 font-medium text-center" id="fc-back-extra"></div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Controls: front state -->
+            <div id="fc-controls-front" class="flex flex-col items-center gap-3 mt-6">
+                <button onclick="fcFlip()" class="px-8 py-3.5 bg-brand-600 hover:bg-brand-700 text-white font-bold text-base rounded-2xl shadow-lg shadow-brand-500/30 transition hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0">
+                    <i class="fa-solid fa-rotate me-2"></i>Показать перевод
+                </button>
+                <p class="text-xs text-slate-400">или нажми <b>Пробел</b></p>
+            </div>
+
+            <!-- Controls: back state (self-check) -->
+            <div id="fc-controls-back" class="hidden flex-col items-center gap-3 mt-6">
+                <p class="text-sm font-semibold text-slate-600">Ты вспомнил правильно?</p>
+                <div class="flex gap-4">
+                    <button onclick="fcMarkWrong()" class="px-6 py-3.5 bg-rose-500 hover:bg-rose-600 text-white font-bold text-base rounded-2xl shadow-lg shadow-rose-500/30 transition hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0">
+                        <i class="fa-solid fa-xmark me-2"></i>Не знал
+                    </button>
+                    <button onclick="fcMarkKnown()" class="px-6 py-3.5 bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-base rounded-2xl shadow-lg shadow-emerald-500/30 transition hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0">
+                        <i class="fa-solid fa-check me-2"></i>Знал!
+                    </button>
+                </div>
+                <p class="text-xs text-slate-400"><b>←</b> не знал · <b>→</b> знал</p>
+            </div>
+
+            <!-- Summary -->
+            <div id="fc-summary" class="hidden w-full max-w-lg mx-auto bg-slate-50 rounded-3xl border border-slate-200 p-8 text-center mt-6">
+                <div class="w-16 h-16 mx-auto rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl mb-4">
+                    <i class="fa-solid fa-star"></i>
+                </div>
+                <h2 class="text-2xl font-extrabold text-slate-900 mb-2">Отличная работа! ⭐</h2>
+                <p class="text-slate-600 mb-6" id="fc-summary-text"></p>
+                <button onclick="fcRestart()" class="px-8 py-3.5 bg-brand-600 hover:bg-brand-700 text-white font-bold text-base rounded-2xl shadow-lg shadow-brand-500/30 transition hover:shadow-xl active:translate-y-0">
+                    <i class="fa-solid fa-rotate-right me-2"></i>Начать заново
+                </button>
+            </div>
+
+            <div class="flex justify-center mt-6">
+                <button onclick="fcRestart()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm rounded-xl transition active:scale-95">
+                    <i class="fa-solid fa-shuffle me-2"></i>Перемешать заново
+                </button>
             </div>
         </section>
 
@@ -589,6 +698,163 @@
         });
 
         updateGapScore();
+    </script>
+
+    <!-- Flashcards logic -->
+    <script>
+        const FC_CARDS = [
+            // Crimes: word + criminal + verb
+            { group: 'Crime', word: 'blackmail', hint: '/ˈblækmeɪl/', translation: 'шантаж', extra: 'criminal → blackmailer · verb → blackmail' },
+            { group: 'Crime', word: 'bribery', hint: '/ˈbraɪbəri/', translation: 'взяточничество', extra: 'verb → bribe' },
+            { group: 'Crime', word: 'burglary', hint: '/ˈbɜːɡləri/', translation: 'кража со взломом', extra: 'criminal → burglar · verb → break in / burgle' },
+            { group: 'Crime', word: 'drug dealing', hint: '/drʌɡ ˈdiːlɪŋ/', translation: 'торговля наркотиками', extra: 'criminal → drug dealer · verb → sell drugs' },
+            { group: 'Crime', word: 'fraud', hint: '/frɔːd/', translation: 'мошенничество', extra: 'criminal → fraudster · verb → commit fraud' },
+            { group: 'Crime', word: 'hacking', hint: '/ˈhækɪŋ/', translation: 'компьютерный взлом', extra: 'criminal → hacker · verb → hack (into)' },
+            { group: 'Crime', word: 'hijacking', hint: '/ˈhaɪdʒækɪŋ/', translation: 'угон (самолёта, машины)', extra: 'criminal → hijacker · verb → hijack' },
+            { group: 'Crime', word: 'kidnapping', hint: '/ˈkɪdnæpɪŋ/', translation: 'похищение человека', extra: 'criminal → kidnapper · verb → kidnap' },
+            { group: 'Crime', word: 'mugging', hint: '/ˈmʌɡɪŋ/', translation: 'уличное ограбление (с насилием)', extra: 'criminal → mugger · verb → mug' },
+            { group: 'Crime', word: 'murder', hint: '/ˈmɜːdə/', translation: 'убийство', extra: 'criminal → murderer · verb → murder' },
+            { group: 'Crime', word: 'robbery', hint: '/ˈrɒbəri/', translation: 'ограбление', extra: 'criminal → robber · verb → rob' },
+            { group: 'Crime', word: 'smuggling', hint: '/ˈsmʌɡlɪŋ/', translation: 'контрабанда', extra: 'criminal → smuggler · verb → smuggle' },
+            { group: 'Crime', word: 'stalking', hint: '/ˈstɔːkɪŋ/', translation: 'преследование', extra: 'criminal → stalker · verb → stalk' },
+            { group: 'Crime', word: 'terrorism', hint: '/ˈterərɪzəm/', translation: 'терроризм', extra: 'criminal → terrorist · verb → set off bombs' },
+            { group: 'Crime', word: 'theft', hint: '/θeft/', translation: 'кража', extra: 'criminal → thief · verb → steal' },
+            { group: 'Crime', word: 'vandalism', hint: '/ˈvændəlɪzəm/', translation: 'вандализм', extra: 'criminal → vandal · verb → vandalize' },
+            // The crime
+            { group: 'The crime', word: 'commit a crime', hint: '/kəˈmɪt/', translation: 'совершить преступление', extra: '' },
+            { group: 'The crime', word: 'investigate', hint: '/ɪnˈvestɪɡeɪt/', translation: 'расследовать', extra: 'The police investigated the crime.' },
+            { group: 'The crime', word: 'catch — caught', hint: '/kɔːt/', translation: 'поймать', extra: 'They were caught driving a stolen car.' },
+            { group: 'The crime', word: 'arrest', hint: '/əˈrest/', translation: 'арестовать', extra: 'They were arrested and taken to a police station.' },
+            { group: 'The crime', word: 'question', hint: '/ˈkwestʃən/', translation: 'допрашивать', extra: 'The police questioned them for ten hours.' },
+            { group: 'The crime', word: 'charge (with)', hint: '/tʃɑːdʒ/', translation: 'предъявить обвинение (в)', extra: 'They were charged with armed robbery.' },
+            // The trial
+            { group: 'The trial', word: 'accuse (of)', hint: '/əˈkjuːz/', translation: 'обвинять (в)', extra: 'They were accused of armed robbery.' },
+            { group: 'The trial', word: 'acquit', hint: '/əˈkwɪt/', translation: 'оправдывать', extra: 'He was acquitted and allowed to go free.' },
+            { group: 'The trial', word: 'court', hint: '/kɔːt/', translation: 'суд', extra: 'They appeared in court.' },
+            { group: 'The trial', word: 'evidence', hint: '/ˈevɪdəns/', translation: 'улики, доказательства', extra: 'The jury heard all the evidence.' },
+            { group: 'The trial', word: 'guilty', hint: '/ˈɡɪlti/', translation: 'виновный', extra: 'opposite → innocent (невиновный)' },
+            { group: 'The trial', word: 'judge', hint: '/dʒʌdʒ/', translation: 'судья', extra: '' },
+            { group: 'The trial', word: 'jury', hint: '/ˈdʒʊəri/', translation: 'присяжные', extra: 'The jury reached their verdict.' },
+            { group: 'The trial', word: 'proof', hint: '/pruːf/', translation: 'доказательство', extra: 'There was no proof.' },
+            { group: 'The trial', word: 'punishment', hint: '/ˈpʌnɪʃmənt/', translation: 'наказание', extra: '' },
+            { group: 'The trial', word: 'sentence', hint: '/ˈsentəns/', translation: 'выносить приговор', extra: 'He sentenced him to ten years in prison.' },
+            { group: 'The trial', word: 'verdict', hint: '/ˈvɜːdɪkt/', translation: 'вердикт (решение присяжных)', extra: '' },
+            { group: 'The trial', word: 'witness', hint: '/ˈwɪtnəs/', translation: 'свидетель', extra: 'Witnesses told the court what they had seen.' }
+        ];
+
+        let fcDeck = [];
+        let fcFlipped = false;
+        let fcKnown = 0, fcWrong = 0;
+
+        const fcScene = document.getElementById('fc-scene');
+        const fcInner = document.getElementById('fc-inner');
+        const fcFrontGroup = document.getElementById('fc-front-group');
+        const fcFrontWord = document.getElementById('fc-front-word');
+        const fcFrontHint = document.getElementById('fc-front-hint');
+        const fcBackTranslation = document.getElementById('fc-back-translation');
+        const fcBackExtra = document.getElementById('fc-back-extra');
+        const fcControlsFront = document.getElementById('fc-controls-front');
+        const fcControlsBack = document.getElementById('fc-controls-back');
+        const fcSummary = document.getElementById('fc-summary');
+        const fcCardZone = document.getElementById('fc-card-zone');
+
+        function fcShuffle(arr) {
+            const a = arr.slice();
+            for (let i = a.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [a[i], a[j]] = [a[j], a[i]];
+            }
+            return a;
+        }
+
+        function fcUpdateScore() {
+            document.getElementById('fc-known-val').textContent = fcKnown;
+            document.getElementById('fc-wrong-val').textContent = fcWrong;
+            document.getElementById('fc-left-val').textContent = fcDeck.length;
+        }
+
+        function fcShowCard() {
+            const card = fcDeck[0];
+            fcFrontGroup.textContent = card.group;
+            fcFrontWord.textContent = card.word;
+            fcFrontHint.textContent = card.hint;
+            fcBackTranslation.textContent = card.translation;
+            fcBackExtra.textContent = card.extra;
+            fcFlipped = false;
+            fcInner.classList.remove('flipped');
+            fcControlsFront.classList.remove('hidden');
+            fcControlsFront.classList.add('flex');
+            fcControlsBack.classList.add('hidden');
+            fcControlsBack.classList.remove('flex');
+            fcUpdateScore();
+        }
+
+        function fcFlip() {
+            if (fcDeck.length === 0) return;
+            fcFlipped = !fcFlipped;
+            fcInner.classList.toggle('flipped', fcFlipped);
+            if (fcFlipped) {
+                fcControlsFront.classList.add('hidden');
+                fcControlsFront.classList.remove('flex');
+                fcControlsBack.classList.remove('hidden');
+                fcControlsBack.classList.add('flex');
+            } else {
+                fcControlsFront.classList.remove('hidden');
+                fcControlsFront.classList.add('flex');
+                fcControlsBack.classList.add('hidden');
+                fcControlsBack.classList.remove('flex');
+            }
+        }
+
+        function fcNextCard() {
+            fcDeck.shift();
+            if (fcDeck.length === 0) {
+                fcCardZone.classList.add('hidden');
+                fcControlsFront.classList.add('hidden');
+                fcControlsFront.classList.remove('flex');
+                fcControlsBack.classList.add('hidden');
+                fcControlsBack.classList.remove('flex');
+                fcSummary.classList.remove('hidden');
+                const total = fcKnown + fcWrong;
+                document.getElementById('fc-summary-text').textContent =
+                    `Ты вспомнил ${fcKnown} из ${total} карточек. ` +
+                    (fcWrong === 0 ? 'Идеально! You are a star! ⭐' : 'Перемешай колоду и повтори ещё раз!');
+                fcUpdateScore();
+            } else {
+                fcInner.classList.remove('flipped');
+                setTimeout(fcShowCard, 200);
+            }
+        }
+
+        function fcMarkKnown() { fcKnown++; fcNextCard(); }
+        function fcMarkWrong() { fcWrong++; fcNextCard(); }
+
+        function fcRestart() {
+            fcDeck = fcShuffle(FC_CARDS);
+            fcKnown = 0;
+            fcWrong = 0;
+            fcCardZone.classList.remove('hidden');
+            fcSummary.classList.add('hidden');
+            fcShowCard();
+        }
+
+        fcScene.addEventListener('click', fcFlip);
+
+        document.addEventListener('keydown', (e) => {
+            const tag = e.target.tagName;
+            if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+            if (fcDeck.length === 0) return;
+            if (e.code === 'Space') {
+                e.preventDefault();
+                fcFlip();
+            } else if (fcFlipped && e.code === 'ArrowRight') {
+                fcMarkKnown();
+            } else if (fcFlipped && e.code === 'ArrowLeft') {
+                fcMarkWrong();
+            }
+        });
+
+        fcRestart();
     </script>
 </body>
 </html>
