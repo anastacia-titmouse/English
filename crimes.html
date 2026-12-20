@@ -290,6 +290,119 @@
             </div>
         </section>
 
+        <!-- Control panel B -->
+        <div class="flex flex-wrap items-center justify-between gap-4 bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm mb-8 mt-12">
+            <div class="flex items-center gap-3 bg-slate-100 px-4 py-2 rounded-2xl border border-slate-200/80">
+                <div class="text-xs font-medium text-slate-500">Результат</div>
+                <div class="font-extrabold text-brand-600 text-sm"><span id="gap-score-val">0</span> / <span id="gap-total-val">0</span></div>
+                <div class="w-24 sm:w-32 bg-slate-200 h-3 rounded-full overflow-hidden">
+                    <div id="gap-progress-bar" class="bg-brand-600 h-full w-0 transition-all duration-500 ease-out"></div>
+                </div>
+                <div class="text-xs font-bold text-slate-700 w-9 text-right" id="gap-percentage-val">0%</div>
+            </div>
+            <div class="flex gap-2">
+                <button onclick="checkGapExercise()" class="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm rounded-xl transition shadow-sm hover:shadow active:scale-95">
+                    <i class="fa-solid fa-check me-2"></i>Проверить
+                </button>
+                <button onclick="resetGapExercise()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm rounded-xl transition active:scale-95">
+                    <i class="fa-solid fa-rotate-right me-2"></i>Сбросить
+                </button>
+            </div>
+        </div>
+
+        <!-- EX B: What happens to a criminal -->
+        <section class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm transition hover:shadow-md">
+            <div class="mb-6 pb-4 border-b border-slate-100">
+                <span class="inline-block px-3 py-1 bg-brand-50 text-brand-700 rounded-lg text-xs font-bold tracking-wide uppercase mb-1">Задание B</span>
+                <h2 class="text-xl font-bold text-slate-900">What happens to a criminal</h2>
+                <p class="text-xs text-slate-400 mt-1">Вставь слова из рамки в пропуски, потом нажми «Проверить» — ответы покажутся только после проверки</p>
+            </div>
+
+            <!-- Part 1: The crime -->
+            <div class="mb-8">
+                <h3 class="text-lg font-bold text-slate-800 mb-3">The crime</h3>
+                <div class="flex flex-wrap gap-2 mb-5">
+                    <span class="px-3 py-1 bg-slate-100 border border-slate-200 rounded-full text-sm font-semibold text-slate-700">arrested <span class="text-slate-400 font-normal">/əˈrestɪd/</span></span>
+                    <span class="px-3 py-1 bg-slate-100 border border-slate-200 rounded-full text-sm font-semibold text-slate-700">caught <span class="text-slate-400 font-normal">/kɔːt/</span></span>
+                    <span class="px-3 py-1 bg-slate-100 border border-slate-200 rounded-full text-sm font-semibold text-slate-700">charged <span class="text-slate-400 font-normal">/tʃɑːdʒd/</span></span>
+                    <span class="px-3 py-1 bg-slate-100 border border-slate-200 rounded-full text-sm font-semibold text-slate-700">committed <span class="text-slate-400 font-normal">/kəˈmɪtɪd/</span></span>
+                    <span class="px-3 py-1 bg-slate-100 border border-slate-200 rounded-full text-sm font-semibold text-slate-700">investigated <span class="text-slate-400 font-normal">/ɪnˈvestɪɡeɪtɪd/</span></span>
+                    <span class="px-3 py-1 bg-slate-100 border border-slate-200 rounded-full text-sm font-semibold text-slate-700">questioned <span class="text-slate-400 font-normal">/ˈkwestʃənd/</span></span>
+                </div>
+                <div class="space-y-4">
+                    <div class="p-4 rounded-2xl bg-slate-50/70">
+                        <p class="text-slate-700 text-sm sm:text-base"><span class="font-extrabold text-brand-600 me-1">1.</span>Carl and Adam <span class="font-bold text-emerald-600 underline">committed</span> a crime. They robbed a large supermarket. <span class="text-xs text-slate-400">(пример)</span></p>
+                    </div>
+                    <div class="q-gap-row p-4 rounded-2xl hover:bg-slate-50/70 transition">
+                        <p class="text-slate-700 text-sm sm:text-base"><span class="font-extrabold text-brand-600 me-1">2.</span>The police <input type="text" class="gap-input px-2 py-1 border-2 border-slate-300 rounded-xl focus:border-brand-500 focus:outline-none transition text-sm font-medium bg-white w-32 text-center" data-ans="investigated" autocomplete="off"> the crime. <span class="feedback"></span></p>
+                    </div>
+                    <div class="q-gap-row p-4 rounded-2xl hover:bg-slate-50/70 transition">
+                        <p class="text-slate-700 text-sm sm:text-base"><span class="font-extrabold text-brand-600 me-1">3.</span>Carl and Adam were <input type="text" class="gap-input px-2 py-1 border-2 border-slate-300 rounded-xl focus:border-brand-500 focus:outline-none transition text-sm font-medium bg-white w-32 text-center" data-ans="caught" autocomplete="off"> driving to the airport in a stolen car. <span class="feedback"></span></p>
+                    </div>
+                    <div class="q-gap-row p-4 rounded-2xl hover:bg-slate-50/70 transition">
+                        <p class="text-slate-700 text-sm sm:text-base"><span class="font-extrabold text-brand-600 me-1">4.</span>They were <input type="text" class="gap-input px-2 py-1 border-2 border-slate-300 rounded-xl focus:border-brand-500 focus:outline-none transition text-sm font-medium bg-white w-32 text-center" data-ans="arrested" autocomplete="off"> and taken to a police station. <span class="feedback"></span></p>
+                    </div>
+                    <div class="q-gap-row p-4 rounded-2xl hover:bg-slate-50/70 transition">
+                        <p class="text-slate-700 text-sm sm:text-base"><span class="font-extrabold text-brand-600 me-1">5.</span>The police <input type="text" class="gap-input px-2 py-1 border-2 border-slate-300 rounded-xl focus:border-brand-500 focus:outline-none transition text-sm font-medium bg-white w-32 text-center" data-ans="questioned" autocomplete="off"> them for ten hours. <span class="feedback"></span></p>
+                    </div>
+                    <div class="q-gap-row p-4 rounded-2xl hover:bg-slate-50/70 transition">
+                        <p class="text-slate-700 text-sm sm:text-base"><span class="font-extrabold text-brand-600 me-1">6.</span>Finally they were <input type="text" class="gap-input px-2 py-1 border-2 border-slate-300 rounded-xl focus:border-brand-500 focus:outline-none transition text-sm font-medium bg-white w-32 text-center" data-ans="charged" autocomplete="off"> with (= officially accused of) <b>armed robbery</b>. <span class="feedback"></span></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Part 2: The trial -->
+            <div>
+                <h3 class="text-lg font-bold text-slate-800 mb-3">The trial</h3>
+                <div class="flex flex-wrap gap-2 mb-5">
+                    <span class="px-3 py-1 bg-slate-100 border border-slate-200 rounded-full text-sm font-semibold text-slate-700">accused <span class="text-slate-400 font-normal">/əˈkjuːzd/</span></span>
+                    <span class="px-3 py-1 bg-slate-100 border border-slate-200 rounded-full text-sm font-semibold text-slate-700">acquitted <span class="text-slate-400 font-normal">/əˈkwɪtɪd/</span></span>
+                    <span class="px-3 py-1 bg-slate-100 border border-slate-200 rounded-full text-sm font-semibold text-slate-700">court <span class="text-slate-400 font-normal">/kɔːt/</span></span>
+                    <span class="px-3 py-1 bg-slate-100 border border-slate-200 rounded-full text-sm font-semibold text-slate-700">evidence <span class="text-slate-400 font-normal">/ˈevɪdəns/</span></span>
+                    <span class="px-3 py-1 bg-slate-100 border border-slate-200 rounded-full text-sm font-semibold text-slate-700">guilty <span class="text-slate-400 font-normal">/ˈɡɪlti/</span> (opposite <i>innocent</i>)</span>
+                    <span class="px-3 py-1 bg-slate-100 border border-slate-200 rounded-full text-sm font-semibold text-slate-700">judge <span class="text-slate-400 font-normal">/dʒʌdʒ/</span></span>
+                    <span class="px-3 py-1 bg-slate-100 border border-slate-200 rounded-full text-sm font-semibold text-slate-700">jury <span class="text-slate-400 font-normal">/ˈdʒʊəri/</span></span>
+                    <span class="px-3 py-1 bg-slate-100 border border-slate-200 rounded-full text-sm font-semibold text-slate-700">proof <span class="text-slate-400 font-normal">/pruːf/</span></span>
+                    <span class="px-3 py-1 bg-slate-100 border border-slate-200 rounded-full text-sm font-semibold text-slate-700">punishment <span class="text-slate-400 font-normal">/ˈpʌnɪʃmənt/</span></span>
+                    <span class="px-3 py-1 bg-slate-100 border border-slate-200 rounded-full text-sm font-semibold text-slate-700">sentenced <span class="text-slate-400 font-normal">/ˈsentənst/</span></span>
+                    <span class="px-3 py-1 bg-slate-100 border border-slate-200 rounded-full text-sm font-semibold text-slate-700">verdict <span class="text-slate-400 font-normal">/ˈvɜːdɪkt/</span></span>
+                    <span class="px-3 py-1 bg-slate-100 border border-slate-200 rounded-full text-sm font-semibold text-slate-700">witnesses <span class="text-slate-400 font-normal">/ˈwɪtnəsɪz/</span></span>
+                </div>
+                <div class="space-y-4">
+                    <div class="q-gap-row p-4 rounded-2xl hover:bg-slate-50/70 transition">
+                        <p class="text-slate-700 text-sm sm:text-base"><span class="font-extrabold text-brand-600 me-1">7.</span>Two months later, Carl and Adam appeared in <input type="text" class="gap-input px-2 py-1 border-2 border-slate-300 rounded-xl focus:border-brand-500 focus:outline-none transition text-sm font-medium bg-white w-32 text-center" data-ans="court" autocomplete="off">. <span class="feedback"></span></p>
+                    </div>
+                    <div class="q-gap-row p-4 rounded-2xl hover:bg-slate-50/70 transition">
+                        <p class="text-slate-700 text-sm sm:text-base"><span class="font-extrabold text-brand-600 me-1">8.</span>They were <input type="text" class="gap-input px-2 py-1 border-2 border-slate-300 rounded-xl focus:border-brand-500 focus:outline-none transition text-sm font-medium bg-white w-32 text-center" data-ans="accused" autocomplete="off"> of <b>armed robbery</b> and car theft. <span class="feedback"></span></p>
+                    </div>
+                    <div class="q-gap-row p-4 rounded-2xl hover:bg-slate-50/70 transition">
+                        <p class="text-slate-700 text-sm sm:text-base"><span class="font-extrabold text-brand-600 me-1">9.</span><input type="text" class="gap-input px-2 py-1 border-2 border-slate-300 rounded-xl focus:border-brand-500 focus:outline-none transition text-sm font-medium bg-white w-32 text-center" data-ans="witnesses" autocomplete="off"> told the court what they had seen or knew. <span class="feedback"></span></p>
+                    </div>
+                    <div class="q-gap-row p-4 rounded-2xl hover:bg-slate-50/70 transition">
+                        <p class="text-slate-700 text-sm sm:text-base"><span class="font-extrabold text-brand-600 me-1">10.</span>The <input type="text" class="gap-input px-2 py-1 border-2 border-slate-300 rounded-xl focus:border-brand-500 focus:outline-none transition text-sm font-medium bg-white w-32 text-center" data-ans="jury" autocomplete="off"> (of 12 people) looked at and heard all the <input type="text" class="gap-input px-2 py-1 border-2 border-slate-300 rounded-xl focus:border-brand-500 focus:outline-none transition text-sm font-medium bg-white w-32 text-center" data-ans="evidence" autocomplete="off">. <span class="feedback"></span></p>
+                    </div>
+                    <div class="q-gap-row p-4 rounded-2xl hover:bg-slate-50/70 transition">
+                        <p class="text-slate-700 text-sm sm:text-base"><span class="font-extrabold text-brand-600 me-1">11.</span>After two days, the jury reached their <input type="text" class="gap-input px-2 py-1 border-2 border-slate-300 rounded-xl focus:border-brand-500 focus:outline-none transition text-sm font-medium bg-white w-32 text-center" data-ans="verdict" autocomplete="off">. <span class="feedback"></span></p>
+                    </div>
+                    <div class="q-gap-row p-4 rounded-2xl hover:bg-slate-50/70 transition">
+                        <p class="text-slate-700 text-sm sm:text-base"><span class="font-extrabold text-brand-600 me-1">12.</span>There was no <input type="text" class="gap-input px-2 py-1 border-2 border-slate-300 rounded-xl focus:border-brand-500 focus:outline-none transition text-sm font-medium bg-white w-32 text-center" data-ans="proof" autocomplete="off"> that Adam had committed the crime. <span class="feedback"></span></p>
+                    </div>
+                    <div class="q-gap-row p-4 rounded-2xl hover:bg-slate-50/70 transition">
+                        <p class="text-slate-700 text-sm sm:text-base"><span class="font-extrabold text-brand-600 me-1">13.</span>He was <input type="text" class="gap-input px-2 py-1 border-2 border-slate-300 rounded-xl focus:border-brand-500 focus:outline-none transition text-sm font-medium bg-white w-32 text-center" data-ans="acquitted" autocomplete="off"> and allowed to go free. <span class="feedback"></span></p>
+                    </div>
+                    <div class="q-gap-row p-4 rounded-2xl hover:bg-slate-50/70 transition">
+                        <p class="text-slate-700 text-sm sm:text-base"><span class="font-extrabold text-brand-600 me-1">14.</span>Carl was found <input type="text" class="gap-input px-2 py-1 border-2 border-slate-300 rounded-xl focus:border-brand-500 focus:outline-none transition text-sm font-medium bg-white w-32 text-center" data-ans="guilty" autocomplete="off">. His <b>fingerprints</b> were on the gun used in the robbery. <span class="feedback"></span></p>
+                    </div>
+                    <div class="q-gap-row p-4 rounded-2xl hover:bg-slate-50/70 transition">
+                        <p class="text-slate-700 text-sm sm:text-base"><span class="font-extrabold text-brand-600 me-1">15.</span>The <input type="text" class="gap-input px-2 py-1 border-2 border-slate-300 rounded-xl focus:border-brand-500 focus:outline-none transition text-sm font-medium bg-white w-32 text-center" data-ans="judge" autocomplete="off"> decided what Carl's <input type="text" class="gap-input px-2 py-1 border-2 border-slate-300 rounded-xl focus:border-brand-500 focus:outline-none transition text-sm font-medium bg-white w-32 text-center" data-ans="punishment" autocomplete="off"> should be. <span class="feedback"></span></p>
+                    </div>
+                    <div class="q-gap-row p-4 rounded-2xl hover:bg-slate-50/70 transition">
+                        <p class="text-slate-700 text-sm sm:text-base"><span class="font-extrabold text-brand-600 me-1">16.</span>He <input type="text" class="gap-input px-2 py-1 border-2 border-slate-300 rounded-xl focus:border-brand-500 focus:outline-none transition text-sm font-medium bg-white w-32 text-center" data-ans="sentenced" autocomplete="off"> him to ten years in <b>prison</b> (jail). <span class="feedback"></span></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
     </main>
 
     <footer class="border-t border-slate-200 bg-white mt-10">
@@ -395,6 +508,87 @@
         });
 
         updateExScore();
+
+        // ===== Exercise B: What happens to a criminal =====
+        function normalizeGap(value) {
+            return value.trim().toLowerCase().replace(/\s+/g, ' ');
+        }
+
+        // Check single gap input (colors only, feedback is written per row)
+        function checkGapInput(input) {
+            const targetAns = input.dataset.ans;
+
+            input.classList.remove('input-correct', 'input-incorrect');
+
+            if (!input.value.trim()) {
+                return null;
+            }
+
+            if (normalizeGap(input.value) === normalizeGap(targetAns)) {
+                input.classList.add('input-correct');
+                return true;
+            }
+
+            input.classList.add('input-incorrect');
+            return false;
+        }
+
+        function checkGapExercise() {
+            document.querySelectorAll('.q-gap-row').forEach(row => {
+                const feedback = row.querySelector('.feedback');
+                if (feedback) feedback.innerHTML = '';
+                const wrongAnswers = [];
+                row.querySelectorAll('.gap-input').forEach(input => {
+                    if (checkGapInput(input) === false) {
+                        wrongAnswers.push(input.dataset.ans);
+                    }
+                });
+                if (wrongAnswers.length && feedback) {
+                    feedback.innerHTML = `<span class="incorrect-badge"><i class="fa-solid fa-xmark me-1"></i> (Правильно: ${wrongAnswers.join(', ')})</span>`;
+                }
+            });
+            updateGapScore();
+        }
+
+        function resetGapExercise() {
+            document.querySelectorAll('.gap-input').forEach(input => {
+                input.value = '';
+                input.classList.remove('input-correct', 'input-incorrect');
+            });
+            document.querySelectorAll('.q-gap-row .feedback').forEach(f => f.innerHTML = '');
+            updateGapScore();
+        }
+
+        // Calculate and update gap score
+        function updateGapScore() {
+            let totalPoints = 0;
+            let currentScore = 0;
+
+            document.querySelectorAll('.gap-input').forEach(input => {
+                totalPoints++;
+                if (input.value.trim() && normalizeGap(input.value) === normalizeGap(input.dataset.ans)) {
+                    currentScore++;
+                }
+            });
+
+            document.getElementById('gap-score-val').textContent = currentScore;
+            document.getElementById('gap-total-val').textContent = totalPoints;
+            const percentage = totalPoints ? Math.round((currentScore / totalPoints) * 100) : 0;
+            document.getElementById('gap-percentage-val').textContent = `${percentage}%`;
+            document.getElementById('gap-progress-bar').style.width = `${percentage}%`;
+        }
+
+        // While typing, only clear stale highlighting — answers are revealed by the check button
+        document.addEventListener('input', (e) => {
+            if (e.target.classList.contains('gap-input')) {
+                e.target.classList.remove('input-correct', 'input-incorrect');
+                const row = e.target.closest('.q-gap-row');
+                const feedback = row ? row.querySelector('.feedback') : null;
+                if (feedback) feedback.innerHTML = '';
+            }
+        });
+
+        updateGapScore();
     </script>
 </body>
 </html>
