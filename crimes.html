@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ru" class="h-full bg-slate-50">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crimes and Criminals — Matching Exercise</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .input-correct {
+            border-color: #22c55e !important;
+            background-color: #f0fdf4 !important;
+            color: #15803d !important;
+        }
+        .input-incorrect {
+            border-color: #ef4444 !important;
+            background-color: #fef2f2 !important;
+            color: #b91c1c !important;
+        }
+        .correct-badge {
+            display: inline-flex;
+            align-items: center;
+            color: #16a34a;
+            font-weight: 600;
+            font-size: 0.875rem;
+            margin-left: 0.5rem;
+        }
+        .incorrect-badge {
+            display: inline-flex;
+            align-items: center;
+            color: #dc2626;
+            font-weight: 600;
+            font-size: 0.875rem;
+            margin-left: 0.5rem;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased text-slate-800 h-full flex flex-col selection:bg-brand-500 selection:text-white">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-xl bg-brand-600 flex items-center justify-center text-white shadow-md shadow-brand-500/20">
+                    <i class="fa-solid fa-handcuffs text-lg"></i>
+                </div>
+                <div>
+                    <h1 class="font-bold text-lg text-slate-900 leading-tight">Crimes and Criminals</h1>
+                    <p class="text-xs text-slate-500">Vocabulary · Matching practice</p>
+                </div>
+            </div>
+            <a href="index.html" class="text-sm font-semibold text-brand-600 hover:text-brand-700 transition">
+                <i class="fa-solid fa-house me-1"></i>На главную
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-8">
+
+        <!-- Intro -->
+        <div class="text-center mb-8">
+            <p class="text-sm font-bold text-brand-600 uppercase tracking-wider mb-2">Vocabulary</p>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mb-3">Crimes and Criminals</h2>
+            <p class="text-slate-600 max-w-2xl mx-auto text-sm sm:text-base">Изучи таблицу, а потом соотнеси каждую ситуацию (A–P) с названием преступления (1–16).</p>
+        </div>
+
+        <!-- Vocabulary chart -->
+        <section class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm mb-8">
+            <div class="mb-5 pb-4 border-b border-slate-100">
+                <span class="inline-block px-3 py-1 bg-brand-50 text-brand-700 rounded-lg text-xs font-bold tracking-wide uppercase mb-1">Словарь</span>
+                <h2 class="text-xl font-bold text-slate-900">Crime → Criminal → Verb</h2>
+            </div>
+            <div class="overflow-x-auto -mx-2 px-2">
+                <table class="w-full text-sm sm:text-base">
+                    <thead>
+                        <tr class="text-left text-xs uppercase tracking-wide text-slate-400 border-b border-slate-200">
+                            <th class="py-2 pr-3 font-bold">#</th>
+                            <th class="py-2 pr-3 font-bold">Crime</th>
+                            <th class="py-2 pr-3 font-bold">Criminal</th>
+                            <th class="py-2 font-bold">Verb</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                        <tr><td class="py-2 pr-3 text-slate-400 font-semibold">1</td><td class="py-2 pr-3 font-bold text-slate-800">blackmail <span class="text-slate-400 font-normal text-xs">/ˈblækmeɪl/</span></td><td class="py-2 pr-3">blackmailer</td><td class="py-2">blackmail</td></tr>
+                        <tr><td class="py-2 pr-3 text-slate-400 font-semibold">2</td><td class="py-2 pr-3 font-bold text-slate-800">bribery <span class="text-slate-400 font-normal text-xs">/ˈbraɪbəri/</span></td><td class="py-2 pr-3">–</td><td class="py-2">bribe</td></tr>
+                        <tr><td class="py-2 pr-3 text-slate-400 font-semibold">3</td><td class="py-2 pr-3 font-bold text-slate-800">burglary <span class="text-slate-400 font-normal text-xs">/ˈbɜːɡləri/</span></td><td class="py-2 pr-3">burglar</td><td class="py-2">break in / burgle</td></tr>
+                        <tr><td class="py-2 pr-3 text-slate-400 font-semibold">4</td><td class="py-2 pr-3 font-bold text-slate-800">drug dealing <span class="text-slate-400 font-normal text-xs">/drʌɡ ˈdiːlɪŋ/</span></td><td class="py-2 pr-3">drug dealer</td><td class="py-2">sell drugs</td></tr>
+                        <tr><td class="py-2 pr-3 text-slate-400 font-semibold">5</td><td class="py-2 pr-3 font-bold text-slate-800">fraud <span class="text-slate-400 font-normal text-xs">/frɔːd/</span></td><td class="py-2 pr-3">fraudster</td><td class="py-2">commit fraud</td></tr>
+                        <tr><td class="py-2 pr-3 text-slate-400 font-semibold">6</td><td class="py-2 pr-3 font-bold text-slate-800">hacking <span class="text-slate-400 font-normal text-xs">/ˈhækɪŋ/</span></td><td class="py-2 pr-3">hacker</td><td class="py-2">hack (into)</td></tr>
+                        <tr><td class="py-2 pr-3 text-slate-400 font-semibold">7</td><td class="py-2 pr-3 font-bold text-slate-800">hijacking <span class="text-slate-400 font-normal text-xs">/ˈhaɪdʒækɪŋ/</span></td><td class="py-2 pr-3">hijacker</td><td class="py-2">hijack</td></tr>
+                        <tr><td class="py-2 pr-3 text-slate-400 font-semibold">8</td><td class="py-2 pr-3 font-bold text-slate-800">kidnapping <span class="text-slate-400 font-normal text-xs">/ˈkɪdnæpɪŋ/</span></td><td class="py-2 pr-3">kidnapper</td><td class="py-2">kidnap</td></tr>
+                        <tr><td class="py-2 pr-3 text-slate-400 font-semibold">9</td><td class="py-2 pr-3 font-bold text-slate-800">mugging <span class="text-slate-400 font-normal text-xs">/ˈmʌɡɪŋ/</span></td><td class="py-2 pr-3">mugger</td><td class="py-2">mug</td></tr>
+                        <tr><td class="py-2 pr-3 text-slate-400 font-semibold">10</td><td class="py-2 pr-3 font-bold text-slate-800">murder <span class="text-slate-400 font-normal text-xs">/ˈmɜːdə/</span></td><td class="py-2 pr-3">murderer</td><td class="py-2">murder</td></tr>
+                        <tr><td class="py-2 pr-3 text-slate-400 font-semibold">11</td><td class="py-2 pr-3 font-bold text-slate-800">robbery <span class="text-slate-400 font-normal text-xs">/ˈrɒbəri/</span></td><td class="py-2 pr-3">robber</td><td class="py-2">rob</td></tr>
+                        <tr><td class="py-2 pr-3 text-slate-400 font-semibold">12</td><td class="py-2 pr-3 font-bold text-slate-800">smuggling <span class="text-slate-400 font-normal text-xs">/ˈsmʌɡlɪŋ/</span></td><td class="py-2 pr-3">smuggler</td><td class="py-2">smuggle</td></tr>
+                        <tr><td class="py-2 pr-3 text-slate-400 font-semibold">13</td><td class="py-2 pr-3 font-bold text-slate-800">stalking <span class="text-slate-400 font-normal text-xs">/ˈstɔːkɪŋ/</span></td><td class="py-2 pr-3">stalker</td><td class="py-2">stalk</td></tr>
+                        <tr><td class="py-2 pr-3 text-slate-400 font-semibold">14</td><td class="py-2 pr-3 font-bold text-slate-800">terrorism <span class="text-slate-400 font-normal text-xs">/ˈterərɪzəm/</span></td><td class="py-2 pr-3">terrorist</td><td class="py-2">set off bombs, etc.</td></tr>
+                        <tr><td class="py-2 pr-3 text-slate-400 font-semibold">15</td><td class="py-2 pr-3 font-bold text-slate-800">theft <span class="text-slate-400 font-normal text-xs">/θeft/</span></td><td class="py-2 pr-3">thief</td><td class="py-2">steal</td></tr>
+                        <tr><td class="py-2 pr-3 text-slate-400 font-semibold">16</td><td class="py-2 pr-3 font-bold text-slate-800">vandalism <span class="text-slate-400 font-normal text-xs">/ˈvændəlɪzəm/</span></td><td class="py-2 pr-3">vandal</td><td class="py-2">vandalize</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Control panel -->
+        <div class="flex flex-wrap items-center justify-between gap-4 bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm mb-8">
+            <div class="flex items-center gap-3 bg-slate-100 px-4 py-2 rounded-2xl border border-slate-200/80">
+                <div class="text-xs font-medium text-slate-500">Результат</div>
+                <div class="font-extrabold text-brand-600 text-sm"><span id="ex-score-val">0</span> / <span id="ex-total-val">0</span></div>
+                <div class="w-24 sm:w-32 bg-slate-200 h-3 rounded-full overflow-hidden">
+                    <div id="ex-progress-bar" class="bg-brand-600 h-full w-0 transition-all duration-500 ease-out"></div>
+                </div>
+                <div class="text-xs font-bold text-slate-700 w-9 text-right" id="ex-percentage-val">0%</div>
+            </div>
+            <div class="flex gap-2">
+                <button onclick="checkExercise()" class="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm rounded-xl transition shadow-sm hover:shadow active:scale-95">
+                    <i class="fa-solid fa-check me-2"></i>Проверить
+                </button>
+                <button onclick="resetExercise()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm rounded-xl transition active:scale-95">
+                    <i class="fa-solid fa-rotate-right me-2"></i>Сбросить
+                </button>
+            </div>
+        </div>
+
+        <!-- EX A: Match the examples to the crimes -->
+        <section class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm transition hover:shadow-md">
+            <div class="mb-6 pb-4 border-b border-slate-100">
+                <span class="inline-block px-3 py-1 bg-brand-50 text-brand-700 rounded-lg text-xs font-bold tracking-wide uppercase mb-1">Задание A</span>
+                <h2 class="text-xl font-bold text-slate-900">Match the examples to the crimes in the chart</h2>
+                <p class="text-xs text-slate-400 mt-1">Выбери название преступления для каждой ситуации, потом нажми «Проверить» — ответы покажутся только после проверки</p>
+            </div>
+            <div class="space-y-4" id="match-list">
+
+                <div class="q-match-row p-4 rounded-2xl hover:bg-slate-50/70 transition" data-ans="kidnapping">
+                    <p class="text-slate-700 text-sm sm:text-base mb-2"><span class="font-extrabold text-brand-600 me-1">A.</span>They took a rich man's son and asked for money for his safe return.</p>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <select class="match-select px-3 py-1.5 border-2 border-slate-300 rounded-xl focus:border-brand-500 focus:outline-none transition text-sm font-medium bg-white"></select>
+                        <span class="feedback"></span>
+                    </div>
+                </div>
+
+                <div class="q-match-row p-4 rounded-2xl hover:bg-slate-50/70 transition" data-ans="murder">
+                    <p class="text-slate-700 text-sm sm:text-base mb-2"><span class="font-extrabold text-brand-600 me-1">B.</span>She went to her business partner's house and shot her dead.</p>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <select class="match-select px-3 py-1.5 border-2 border-slate-300 rounded-xl focus:border-brand-500 focus:outline-none transition text-sm font-medium bg-white"></select>
+                        <span class="feedback"></span>
+                    </div>
+                </div>
+
+                <div class="q-match-row p-4 rounded-2xl hover:bg-slate-50/70 transition" data-ans="hijacking">
+                    <p class="text-slate-700 text-sm sm:text-base mb-2"><span class="font-extrabold text-brand-600 me-1">C.</span>Two passengers took control of the plane and made the pilot land in the desert.</p>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <select class="match-select px-3 py-1.5 border-2 border-slate-300 rounded-xl focus:border-brand-500 focus:outline-none transition text-sm font-medium bg-white"></select>
+                        <span class="feedback"></span>
+                    </div>
+                </div>
+
+                <div class="q-match-row p-4 rounded-2xl hover:bg-slate-50/70 transition" data-ans="burglary">
+                    <p class="text-slate-700 text-sm sm:text-base mb-2"><span class="font-extrabold text-brand-600 me-1">D.</span>We came home from holiday and found that our TV had gone.</p>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <select class="match-select px-3 py-1.5 border-2 border-slate-300 rounded-xl focus:border-brand-500 focus:outline-none transition text-sm font-medium bg-white"></select>
+                        <span class="feedback"></span>
+                    </div>
+                </div>
+
+                <div class="q-match-row p-4 rounded-2xl hover:bg-slate-50/70 transition" data-ans="hacking">
+                    <p class="text-slate-700 text-sm sm:text-base mb-2"><span class="font-extrabold text-brand-600 me-1">E.</span>A teenager got into the Pentagon's computer system and downloaded some secret data.</p>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <select class="match-select px-3 py-1.5 border-2 border-slate-300 rounded-xl focus:border-brand-500 focus:outline-none transition text-sm font-medium bg-white"></select>
+                        <span class="feedback"></span>
+                    </div>
+                </div>
+
+                <div class="q-match-row p-4 rounded-2xl hover:bg-slate-50/70 transition" data-ans="drug dealing">
+                    <p class="text-slate-700 text-sm sm:text-base mb-2"><span class="font-extrabold text-brand-600 me-1">F.</span>Someone tried to sell me some marijuana during a concert.</p>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <select class="match-select px-3 py-1.5 border-2 border-slate-300 rounded-xl focus:border-brand-500 focus:outline-none transition text-sm font-medium bg-white"></select>
+                        <span class="feedback"></span>
+                    </div>
+                </div>
+
+                <div class="q-match-row p-4 rounded-2xl hover:bg-slate-50/70 transition" data-ans="smuggling">
+                    <p class="text-slate-700 text-sm sm:text-base mb-2"><span class="font-extrabold text-brand-600 me-1">G.</span>When the police searched his car, it was full of contraband cigarettes.</p>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <select class="match-select px-3 py-1.5 border-2 border-slate-300 rounded-xl focus:border-brand-500 focus:outline-none transition text-sm font-medium bg-white"></select>
+                        <span class="feedback"></span>
+                    </div>
+                </div>
+
+                <div class="q-match-row p-4 rounded-2xl hover:bg-slate-50/70 transition" data-ans="vandalism">
+                    <p class="text-slate-700 text-sm sm:text-base mb-2"><span class="font-extrabold text-brand-600 me-1">H.</span>Someone threw paint on the statue in the park.</p>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <select class="match-select px-3 py-1.5 border-2 border-slate-300 rounded-xl focus:border-brand-500 focus:outline-none transition text-sm font-medium bg-white"></select>
+                        <span class="feedback"></span>
+                    </div>
+                </div>
+
+                <div class="q-match-row p-4 rounded-2xl hover:bg-slate-50/70 transition" data-ans="blackmail">
+                    <p class="text-slate-700 text-sm sm:text-base mb-2"><span class="font-extrabold text-brand-600 me-1">I.</span>He said he'd send the photos to a newspaper if the actress didn't pay him a lot of money.</p>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <select class="match-select px-3 py-1.5 border-2 border-slate-300 rounded-xl focus:border-brand-500 focus:outline-none transition text-sm font-medium bg-white"></select>
+                        <span class="feedback"></span>
+                    </div>
+                </div>
+
+                <div class="q-match-row p-4 rounded-2xl hover:bg-slate-50/70 transition" data-ans="robbery">
+                    <p class="text-slate-700 text-sm sm:text-base mb-2"><span class="font-extrabold text-brand-600 me-1">J.</span>An armed man in a mask walked into a shop and shouted, 'Give me all the money in the till!'</p>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <select class="match-select px-3 py-1.5 border-2 border-slate-300 rounded-xl focus:border-brand-500 focus:outline-none transition text-sm font-medium bg-white"></select>
+                        <span class="feedback"></span>
+                    </div>
+                </div>
+
+                <div class="q-match-row p-4 rounded-2xl hover:bg-slate-50/70 transition" data-ans="fraud">
+                    <p class="text-slate-700 text-sm sm:text-base mb-2"><span class="font-extrabold text-brand-600 me-1">K.</span>The accountant was transferring money into his own bank account.</p>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <select class="match-select px-3 py-1.5 border-2 border-slate-300 rounded-xl focus:border-brand-500 focus:outline-none transition text-sm font-medium bg-white"></select>
+                        <span class="feedback"></span>
+                    </div>
+                </div>
+
+                <div class="q-match-row p-4 rounded-2xl hover:bg-slate-50/70 transition" data-ans="bribery">
+                    <p class="text-slate-700 text-sm sm:text-base mb-2"><span class="font-extrabold text-brand-600 me-1">L.</span>The builder offered the mayor a free flat in return for giving his company permission to build new flats on a piece of green land.</p>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <select class="match-select px-3 py-1.5 border-2 border-slate-300 rounded-xl focus:border-brand-500 focus:outline-none transition text-sm font-medium bg-white"></select>
+                        <span class="feedback"></span>
+                    </div>
+                </div>
+
+                <div class="q-match-row p-4 rounded-2xl hover:bg-slate-50/70 transition" data-ans="terrorism">
+                    <p class="text-slate-700 text-sm sm:text-base mb-2"><span class="font-extrabold text-brand-600 me-1">M.</span>They left a bomb in the supermarket car park, which exploded.</p>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <select class="match-select px-3 py-1.5 border-2 border-slate-300 rounded-xl focus:border-brand-500 focus:outline-none transition text-sm font-medium bg-white"></select>
+                        <span class="feedback"></span>
+                    </div>
+                </div>
+
+                <div class="q-match-row p-4 rounded-2xl hover:bg-slate-50/70 transition" data-ans="theft">
+                    <p class="text-slate-700 text-sm sm:text-base mb-2"><span class="font-extrabold text-brand-600 me-1">N.</span>Somebody stole my car last night from outside my house.</p>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <select class="match-select px-3 py-1.5 border-2 border-slate-300 rounded-xl focus:border-brand-500 focus:outline-none transition text-sm font-medium bg-white"></select>
+                        <span class="feedback"></span>
+                    </div>
+                </div>
+
+                <div class="q-match-row p-4 rounded-2xl hover:bg-slate-50/70 transition" data-ans="mugging">
+                    <p class="text-slate-700 text-sm sm:text-base mb-2"><span class="font-extrabold text-brand-600 me-1">O.</span>A man held out a knife and made me give him my wallet.</p>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <select class="match-select px-3 py-1.5 border-2 border-slate-300 rounded-xl focus:border-brand-500 focus:outline-none transition text-sm font-medium bg-white"></select>
+                        <span class="feedback"></span>
+                    </div>
+                </div>
+
+                <div class="q-match-row p-4 rounded-2xl hover:bg-slate-50/70 transition" data-ans="stalking">
+                    <p class="text-slate-700 text-sm sm:text-base mb-2"><span class="font-extrabold text-brand-600 me-1">P.</span>A woman followed a pop singer everywhere he went, watching him and sending him constant messages on the internet.</p>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <select class="match-select px-3 py-1.5 border-2 border-slate-300 rounded-xl focus:border-brand-500 focus:outline-none transition text-sm font-medium bg-white"></select>
+                        <span class="feedback"></span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="border-t border-slate-200 bg-white mt-10">
+        <div class="max-w-4xl mx-auto px-4 py-5 text-xs text-slate-500 flex items-center justify-between">
+            <span>English Lessons · Crimes and Criminals</span>
+            <a href="index.html" class="font-semibold text-brand-600 hover:text-brand-700 transition">На главную</a>
+        </div>
+    </footer>
+
+    <script>
+        const CRIMES = [
+            'blackmail', 'bribery', 'burglary', 'drug dealing', 'fraud', 'hacking',
+            'hijacking', 'kidnapping', 'mugging', 'murder', 'robbery', 'smuggling',
+            'stalking', 'terrorism', 'theft', 'vandalism'
+        ];
+
+        // Fill every select with the crime options
+        document.querySelectorAll('.match-select').forEach(select => {
+            const placeholder = document.createElement('option');
+            placeholder.value = '';
+            placeholder.textContent = 'Выбери преступление…';
+            placeholder.disabled = true;
+            placeholder.selected = true;
+            select.appendChild(placeholder);
+
+            CRIMES.forEach(crime => {
+                const option = document.createElement('option');
+                option.value = crime;
+                option.textContent = crime;
+                select.appendChild(option);
+            });
+        });
+
+        // Check single matching row
+        function checkMatchRow(row) {
+            const select = row.querySelector('.match-select');
+            const targetAns = row.dataset.ans;
+            const feedback = row.querySelector('.feedback');
+
+            select.classList.remove('input-correct', 'input-incorrect');
+
+            if (!select.value) {
+                feedback.innerHTML = '';
+                return null;
+            }
+
+            if (select.value === targetAns) {
+                select.classList.add('input-correct');
+                feedback.innerHTML = `<span class="correct-badge"><i class="fa-solid fa-check me-1"></i> Верно</span>`;
+                return true;
+            }
+
+            select.classList.add('input-incorrect');
+            feedback.innerHTML = `<span class="incorrect-badge"><i class="fa-solid fa-xmark me-1"></i> (Правильно: ${targetAns})</span>`;
+            return false;
+        }
+
+        function checkExercise() {
+            document.querySelectorAll('.q-match-row').forEach(row => checkMatchRow(row));
+            updateExScore();
+        }
+
+        function resetExercise() {
+            document.querySelectorAll('.q-match-row').forEach(row => {
+                const select = row.querySelector('.match-select');
+                select.value = '';
+                select.classList.remove('input-correct', 'input-incorrect');
+                const feedback = row.querySelector('.feedback');
+                if (feedback) feedback.innerHTML = '';
+            });
+            updateExScore();
+        }
+
+        // Calculate and update score
+        function updateExScore() {
+            let totalPoints = 0;
+            let currentScore = 0;
+
+            document.querySelectorAll('.q-match-row').forEach(row => {
+                totalPoints++;
+                const select = row.querySelector('.match-select');
+                if (select.value && select.value === row.dataset.ans) {
+                    currentScore++;
+                }
+            });
+
+            document.getElementById('ex-score-val').textContent = currentScore;
+            document.getElementById('ex-total-val').textContent = totalPoints;
+            const percentage = totalPoints ? Math.round((currentScore / totalPoints) * 100) : 0;
+            document.getElementById('ex-percentage-val').textContent = `${percentage}%`;
+            document.getElementById('ex-progress-bar').style.width = `${percentage}%`;
+        }
+
+        // While changing, only clear stale feedback — answers are revealed by the check button
+        document.addEventListener('change', (e) => {
+            if (e.target.classList.contains('match-select')) {
+                e.target.classList.remove('input-correct', 'input-incorrect');
+                const holder = e.target.closest('.q-match-row');
+                const feedback = holder ? holder.querySelector('.feedback') : null;
+                if (feedback) feedback.innerHTML = '';
+                updateExScore();
+            }
+        });
+
+        updateExScore();
+    </script>
+</body>
+</html>
