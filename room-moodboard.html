@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Мудборд — стена с окном</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            width: 1400px;
+            height: 1050px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: #f4efe8;
+            padding: 44px;
+        }
+        .sheet {
+            width: 100%;
+            height: 100%;
+            background: #ffffff;
+            border-radius: 40px;
+            box-shadow: 0 30px 70px rgba(87, 68, 48, 0.18);
+            padding: 44px 48px;
+            display: flex;
+            flex-direction: column;
+        }
+        .head {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+        }
+        h1 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 46px;
+            font-weight: 700;
+            color: #4a3b2a;
+        }
+        .head .tag {
+            font-size: 18px;
+            font-weight: 700;
+            color: #047857;
+            background: #ecfdf5;
+            border: 2px solid #a7f3d0;
+            padding: 8px 20px;
+            border-radius: 999px;
+        }
+        .main {
+            display: flex;
+            gap: 36px;
+            margin-top: 28px;
+            flex: 1;
+        }
+
+        /* ===== SCHEME ===== */
+        .scheme-wrap { flex: 1.35; }
+        .scheme {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: #e9e1d5;
+            border: 3px solid #d6c9b8;
+            border-radius: 24px;
+            overflow: hidden;
+        }
+        .floor {
+            position: absolute;
+            left: 0; right: 0; bottom: 0;
+            height: 84px;
+            background: #cbb393;
+            border-top: 3px solid #b89d78;
+        }
+        .ceiling-line {
+            position: absolute;
+            left: 0; right: 0; top: 0;
+            height: 10px;
+            background: #b8b0a4;
+        }
+
+        /* window */
+        .window {
+            position: absolute;
+            right: 40px;
+            top: 60px;
+            width: 250px;
+            height: 330px;
+            background: #cfe8f5;
+            border: 8px solid #ffffff;
+            outline: 3px solid #b8c4cc;
+            border-radius: 6px;
+        }
+        .window .mullion {
+            position: absolute;
+            top: 0; bottom: 0;
+            left: 50%;
+            width: 6px;
+            margin-left: -3px;
+            background: #ffffff;
+        }
+        .sash {
+            position: absolute;
+            right: 0; top: 0; bottom: 0;
+            width: 50%;
+            border-left: 3px dashed #2563eb;
+            background: rgba(37, 99, 235, 0.08);
+        }
+        .sash-label {
+            position: absolute;
+            right: 14px;
+            top: 100px;
+            font-size: 15px;
+            font-weight: 800;
+            color: #2563eb;
+            transform: rotate(90deg);
+            transform-origin: right top;
+            white-space: nowrap;
+        }
+
+        /* radiator + screen */
+        .radiator {
+            position: absolute;
+            right: 55px;
+            bottom: 84px;
+            width: 220px;
+            height: 90px;
+            background: repeating-linear-gradient(90deg, #ffffff 0 12px, #dfe5ea 12px 20px);
+            border: 3px solid #b8c4cc;
+            border-radius: 8px;
+        }
+        .screen {
+            position: absolute;
+            right: 45px;
+            bottom: 74px;
+            width: 240px;
+            height: 112px;
+            border: 4px solid #a0785a;
+            border-radius: 10px;
+            background: rgba(160, 120, 90, 0.12);
+        }
+        .screen-top {
+            position: absolute;
+            right: 38px;
+            bottom: 182px;
+            width: 254px;
+            height: 12px;
+            background: #a0785a;
+            border-radius: 6px;
+        }
+
+        /* wall shelves */
+        .shelf {
+            position: absolute;
+            height: 10px;
+            background: #8a6a4f;
+            border-radius: 5px;
+        }
+        .pot {
+            position: absolute;
+            width: 22px;
+            height: 20px;
+            background: #c2704e;
+            border-radius: 3px 3px 6px 6px;
+        }
+        .pot::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: -16px;
+            width: 26px;
+            height: 18px;
+            margin-left: -13px;
+            background: #3f8f5f;
+            border-radius: 50% 50% 0 0;
+        }
+
+        /* etagere (ladder shelf) */
+        .etagere {
+            position: absolute;
+            left: 120px;
+            bottom: 84px;
+            width: 150px;
+            height: 330px;
+            border-left: 8px solid #6b5138;
+            border-right: 8px solid #6b5138;
+            border-radius: 4px;
+            transform: perspective(200px) rotateX(0deg);
+        }
+        .etagere .step {
+            position: absolute;
+            left: 0; right: 0;
+            height: 8px;
+            background: #8a6a4f;
+        }
+
+        /* hanging planters */
+        .hanger {
+            position: absolute;
+            top: 10px;
+            width: 3px;
+            background: #6b5138;
+        }
+        .hanger .hb {
+            position: absolute;
+            bottom: -26px;
+            left: 50%;
+            width: 34px;
+            height: 26px;
+            margin-left: -17px;
+            background: #c2704e;
+            border-radius: 4px 4px 14px 14px;
+        }
+        .hanger .hb::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: -18px;
+            width: 30px;
+            height: 20px;
+            margin-left: -15px;
+            background: #3f8f5f;
+            border-radius: 50% 50% 0 0;
+        }
+
+        /* toy storage */
+        .trofast {
+            position: absolute;
+            left: 300px;
+            bottom: 84px;
+            width: 200px;
+            height: 110px;
+            background: #fdfdfd;
+            border: 3px solid #d6c9b8;
+            border-radius: 8px;
+            padding: 8px;
+            display: flex;
+            gap: 8px;
+        }
+        .trofast .bin {
+            flex: 1;
+            border-radius: 6px;
+            border: 2px solid rgba(0,0,0,0.08);
+        }
+
+        /* number pins */
+        .pin {
+            position: absolute;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: #4a3b2a;
+            color: #fff;
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 700;
+            font-size: 19px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+            z-index: 5;
+        }
+        .pin-blue { background: #2563eb; }
+        .pin-red { background: #dc2626; }
+
+        /* ===== RIGHT COLUMN ===== */
+        .side { flex: 1; display: flex; flex-direction: column; gap: 14px; }
+        .card {
+            background: #fbf8f3;
+            border: 2px solid #e7ddcf;
+            border-radius: 18px;
+            padding: 14px 18px;
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+        }
+        .num {
+            flex-shrink: 0;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #4a3b2a;
+            color: #fff;
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 700;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 2px;
+        }
+        .num-blue { background: #2563eb; }
+        .num-red { background: #dc2626; }
+        .card b { display: block; font-size: 19px; color: #3d2f21; }
+        .card span { font-size: 15.5px; color: #6b5d4d; line-height: 1.35; }
+
+        /* palette */
+        .palette {
+            margin-top: 22px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        .palette .lbl {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 22px;
+            font-weight: 600;
+            color: #4a3b2a;
+        }
+        .sw {
+            width: 64px;
+            height: 44px;
+            border-radius: 12px;
+            border: 2px solid rgba(0,0,0,0.08);
+            font-size: 13px;
+            font-weight: 700;
+            color: #fff;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding-bottom: 4px;
+        }
+        .safety {
+            margin-top: 18px;
+            background: #fff7ed;
+            border: 2px solid #fed7aa;
+            border-radius: 18px;
+            padding: 14px 20px;
+            font-size: 16px;
+            font-weight: 600;
+            color: #9a3412;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="sheet">
+        <div class="head">
+            <h1>Стена с окном — план решений</h1>
+            <div class="tag">цветы 🌿 + игрушки 🧸</div>
+        </div>
+
+        <div class="main">
+            <!-- SCHEME -->
+            <div class="scheme-wrap">
+                <div class="scheme">
+                    <div class="ceiling-line"></div>
+
+                    <!-- window -->
+                    <div class="window">
+                        <div class="mullion"></div>
+                        <div class="sash"></div>
+                        <div class="sash-label">створка →</div>
+                    </div>
+
+                    <!-- radiator + screen -->
+                    <div class="radiator"></div>
+                    <div class="screen"></div>
+                    <div class="screen-top"></div>
+                    <div class="pot" style="right: 70px; bottom: 194px;"></div>
+                    <div class="pot" style="right: 120px; bottom: 194px;"></div>
+
+                    <!-- wall shelves left of window -->
+                    <div class="shelf" style="left: 60px; top: 120px; width: 210px;"></div>
+                    <div class="pot" style="left: 80px; top: 100px;"></div>
+                    <div class="pot" style="left: 150px; top: 100px;"></div>
+                    <div class="shelf" style="left: 60px; top: 210px; width: 210px;"></div>
+                    <div class="pot" style="left: 110px; top: 190px;"></div>
+                    <div class="pot" style="left: 190px; top: 190px;"></div>
+
+                    <!-- etagere -->
+                    <div class="etagere">
+                        <div class="step" style="bottom: 70px;"></div>
+                        <div class="step" style="bottom: 150px;"></div>
+                        <div class="step" style="bottom: 230px;"></div>
+                    </div>
+                    <div class="pot" style="left: 140px; bottom: 242px;"></div>
+                    <div class="pot" style="left: 200px; bottom: 242px;"></div>
+                    <div class="pot" style="left: 150px; bottom: 162px;"></div>
+                    <div class="pot" style="left: 210px; bottom: 82px; position: absolute; transform: scale(1.4); transform-origin: bottom left;"></div>
+
+                    <!-- hanging planters -->
+                    <div class="hanger" style="left: 330px; height: 130px;"><div class="hb"></div></div>
+                    <div class="hanger" style="left: 400px; height: 100px;"><div class="hb"></div></div>
+
+                    <!-- toy storage -->
+                    <div class="trofast">
+                        <div class="bin" style="background: #a7f3d0;"></div>
+                        <div class="bin" style="background: #fde68a;"></div>
+                        <div class="bin" style="background: #fecdd3;"></div>
+                    </div>
+
+                    <div class="floor"></div>
+
+                    <!-- pins -->
+                    <div class="pin" style="left: 70px; top: 80px;">1</div>
+                    <div class="pin" style="left: 130px; bottom: 260px;">2</div>
+                    <div class="pin" style="left: 345px; top: 30px;">3</div>
+                    <div class="pin" style="right: 90px; bottom: 200px;">4</div>
+                    <div class="pin" style="left: 310px; bottom: 130px;">5</div>
+                    <div class="pin pin-blue" style="right: 60px; top: 70px;">6</div>
+                </div>
+            </div>
+
+            <!-- LEGEND -->
+            <div class="side">
+                <div class="card">
+                    <div class="num">1</div>
+                    <div><b>Полки у стены слева</b><span>2 полки по 60–80 см для теневыносливых растений и мелочей. Вне траектории створки.</span></div>
+                </div>
+                <div class="card">
+                    <div class="num">2</div>
+                    <div><b>Этажерка-лесенка</b><span>Напольная, узкая (30–40 см). Ставится у окна слева — цветам свет, створке не мешает.</span></div>
+                </div>
+                <div class="card">
+                    <div class="num">3</div>
+                    <div><b>Подвесные кашпо</b><span>Крюки в бетонный потолок у окна. Ампельные растения, ребёнок не достанет до земли.</span></div>
+                </div>
+                <div class="card">
+                    <div class="num">4</div>
+                    <div><b>Экран на батарею + полка</b><span>Решётка для тепла и безопасности, сверху — полка под цветы. Не глухой короб!</span></div>
+                </div>
+                <div class="card">
+                    <div class="num">5</div>
+                    <div><b>Хранение игрушек</b><span>Низкий модуль с коробами (тип TROFAST) — малыш достаёт сам. Крепить к стене!</span></div>
+                </div>
+                <div class="card">
+                    <div class="num num-blue">6</div>
+                    <div><b>Зона створки — пусто!</b><span>Открой окно, отметь край створки: в этой зоне ни полок, ни кашпо, ни мебели.</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="palette">
+            <div class="lbl">Палитра:</div>
+            <div class="sw" style="background: #a0785a;">дерево</div>
+            <div class="sw" style="background: #3f8f5f;">зелень</div>
+            <div class="sw" style="background: #c2704e;">терракота</div>
+            <div class="sw" style="background: #e9e1d5; color: #6b5d4d;">беж</div>
+            <div class="sw" style="background: #fdfdfd; color: #6b5d4d;">белый</div>
+        </div>
+
+        <div class="safety">
+            ⚠️ <span>Все стеллажи — на антиопрокидыватели. Растения — только неядовитые (хлорофитум, пеперомия, традесканция). Ничего тяжёлого над кроваткой и зоной игр.</span>
+        </div>
+    </div>
+</body>
+</html>
