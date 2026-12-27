@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="ru" class="h-full bg-slate-50">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Passive — Crime Stories</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .input-correct {
+            border-color: #22c55e !important;
+            background-color: #f0fdf4 !important;
+            color: #15803d !important;
+        }
+        .input-incorrect {
+            border-color: #ef4444 !important;
+            background-color: #fef2f2 !important;
+            color: #b91c1c !important;
+        }
+        .correct-badge {
+            display: inline-flex;
+            align-items: center;
+            color: #16a34a;
+            font-weight: 600;
+            font-size: 0.875rem;
+            margin-left: 0.5rem;
+        }
+        .incorrect-badge {
+            display: inline-flex;
+            align-items: center;
+            color: #dc2626;
+            font-weight: 600;
+            font-size: 0.875rem;
+            margin-left: 0.5rem;
+        }
+        .opt-btn {
+            transition: all 0.15s ease-in-out;
+        }
+        .opt-btn.selected {
+            border-color: #2563eb;
+            background-color: #eff6ff;
+            color: #1d4ed8;
+            font-weight: 700;
+        }
+        .opt-btn.correct-opt {
+            border-color: #22c55e !important;
+            background-color: #f0fdf4 !important;
+            color: #15803d !important;
+            font-weight: 700 !important;
+        }
+        .opt-btn.incorrect-opt {
+            border-color: #ef4444 !important;
+            background-color: #fef2f2 !important;
+            color: #b91c1c !important;
+            text-decoration: line-through;
+        }
+        /* drag & drop */
+        .dd-chip {
+            cursor: grab;
+            touch-action: manipulation;
+            transition: box-shadow 0.15s ease-in-out, transform 0.15s ease-in-out;
+        }
+        .dd-chip:active { cursor: grabbing; }
+        .dd-chip.dd-selected {
+            outline: 3px solid #2563eb;
+            outline-offset: 2px;
+            transform: scale(1.03);
+        }
+        .dd-slot {
+            transition: all 0.15s ease-in-out;
+        }
+        .dd-slot.dd-over {
+            border-color: #2563eb !important;
+            background-color: #eff6ff !important;
+        }
+        .dd-slot.slot-correct {
+            border-color: #22c55e !important;
+            background-color: #f0fdf4 !important;
+        }
+        .dd-slot.slot-incorrect {
+            border-color: #ef4444 !important;
+            background-color: #fef2f2 !important;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased text-slate-800 h-full flex flex-col selection:bg-brand-500 selection:text-white">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-xl bg-brand-600 flex items-center justify-center text-white shadow-md shadow-brand-500/20">
+                    <i class="fa-solid fa-user-secret text-lg"></i>
+                </div>
+                <div>
+                    <h1 class="font-bold text-lg text-slate-900 leading-tight">The Passive</h1>
+                    <p class="text-xs text-slate-500">Grammar · Crime stories · Interactive</p>
+                </div>
+            </div>
+            <a href="index.html" class="text-sm font-semibold text-brand-600 hover:text-brand-700 transition">
+                <i class="fa-solid fa-house me-1"></i>На главную
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-8">
+
+        <!-- Intro -->
+        <div class="text-center mb-8">
+            <p class="text-sm font-bold text-brand-600 uppercase tracking-wider mb-2">Grammar</p>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mb-3">The Passive · have something done · it is said that…</h2>
+            <p class="text-slate-600 max-w-2xl mx-auto text-sm sm:text-base">Повтори правило, прочитай три настоящие криминальные истории и выполни интерактивные задания. Ответы покажутся только после нажатия «Проверить».</p>
+        </div>
+
+        <!-- Grammar reference -->
+        <section class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm mb-8">
+            <div class="mb-5 pb-4 border-b border-slate-100">
+                <span class="inline-block px-3 py-1 bg-brand-50 text-brand-700 rounded-lg text-xs font-bold tracking-wide uppercase mb-1">Правило</span>
+                <h2 class="text-xl font-bold text-slate-900">Grammar reference</h2>
+            </div>
+            <div class="grid sm:grid-cols-3 gap-4">
+                <div class="bg-brand-50/60 border border-brand-100 rounded-2xl p-5">
+                    <h3 class="font-extrabold text-brand-700 mb-2">The passive</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-3">Используем, когда действие важнее того, кто его делает: <b>be + V3</b>. Время меняется через <i>be</i>: <i>are, will be, was, has been…</i></p>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-3">Исполнитель вводится через <b>by</b>, но обычно не называется.</p>
+                    <div class="text-xs bg-white rounded-xl p-3 border border-brand-100 text-slate-600 space-y-1">
+                        <div>The trial <b class="text-brand-700">is being held</b> at the moment.</div>
+                        <div>Jim <b class="text-brand-700">was arrested</b> last month.</div>
+                        <div>The body <b class="text-brand-700">was discovered by</b> a dog-walker.</div>
+                    </div>
+                </div>
+                <div class="bg-violet-50/60 border border-violet-100 rounded-2xl p-5">
+                    <h3 class="font-extrabold text-violet-700 mb-2">have something done</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-3"><b>1.</b> Что-то (обычно плохое), что случилось с нами: <i>I've just <b>had</b> my account <b>hacked</b>.</i></p>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-3"><b>2.</b> Что-то, что мы поручаем сделать другим: <i>We've just <b>had</b> an alarm <b>installed</b>.</i></p>
+                    <p class="text-xs text-slate-500"><b>have</b> — главный глагол, меняется по времени; вопросы и отрицания — с <i>do/did</i>.</p>
+                </div>
+                <div class="bg-emerald-50/60 border border-emerald-100 rounded-2xl p-5">
+                    <h3 class="font-extrabold text-emerald-700 mb-2">it is said that… / he is thought to…</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-3">Формальная конструкция из новостей с <i>know, report, expect, say, believe, think</i>.</p>
+                    <div class="text-xs bg-white rounded-xl p-3 border border-emerald-100 text-slate-600 space-y-1 mb-3">
+                        <div><b class="text-emerald-700">It is said that</b> the fire was started deliberately.</div>
+                        <div>The man <b class="text-emerald-700">is said to be</b> in his 40s.</div>
+                        <div>He <b class="text-emerald-700">is believed to have left</b> the country.</div>
+                    </div>
+                    <p class="text-xs text-slate-500"><b>1.</b> It is said + that + clause · <b>2.</b> He + is said + to-infinitive (perfect — про прошлое).</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- READING: three crime stories -->
+        <div class="flex flex-wrap items-center justify-between gap-4 bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm mb-6">
+            <div class="flex items-center gap-3 bg-slate-100 px-4 py-2 rounded-2xl border border-slate-200/80">
+                <div class="text-xs font-medium text-slate-500">Результат</div>
+                <div class="font-extrabold text-brand-600 text-sm"><span id="st-score-val">0</span> / 9</div>
+            </div>
+            <div class="flex gap-2">
+                <button onclick="checkStories()" class="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm rounded-xl transition shadow-sm hover:shadow active:scale-95">
+                    <i class="fa-solid fa-check me-2"></i>Проверить
+                </button>
+                <button onclick="resetStories()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm rounded-xl transition active:scale-95">
+                    <i class="fa-solid fa-rotate-right me-2"></i>Сбросить
+                </button>
+            </div>
+        </div>
+
+        <section class="mb-10">
+            <div class="mb-5">
+                <span class="inline-block px-3 py-1 bg-brand-50 text-brand-700 rounded-lg text-xs font-bold tracking-wide uppercase mb-1">Задание 1</span>
+                <h2 class="text-xl font-bold text-slate-900">Three true crime stories</h2>
+                <p class="text-xs text-slate-400 mt-1">Прочитай истории и нажми на правильную форму глагола — active или passive, потом нажми «Проверить»</p>
+            </div>
+
+            <div class="space-y-5">
+                <!-- Story 1 -->
+                <div class="bg-lime-50 border border-lime-200 rounded-3xl p-6 sm:p-7 shadow-sm">
+                    <h3 class="font-extrabold text-lime-700 text-lg mb-3"><span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-lime-600 text-white text-xs me-2">1</span>The telltale trousers</h3>
+                    <p class="text-slate-700 text-sm sm:text-base leading-loose">
+                        When an attempted robbery at a DIY store went wrong, Milton J. Hodges fled across the street and jumped over a fence to avoid
+                        <span class="vchoice inline-flex gap-1 mx-1" data-ans="being caught">
+                            <button type="button" class="opt-btn px-2 py-0.5 rounded-lg border border-slate-300 bg-white font-medium" data-val="catching" onclick="selectVerb(this)">catching</button><span class="text-slate-400">/</span><button type="button" class="opt-btn px-2 py-0.5 rounded-lg border border-slate-300 bg-white font-medium" data-val="being caught" onclick="selectVerb(this)">being caught</button>
+                        </span>.
+                        Unfortunately, he
+                        <span class="vchoice inline-flex gap-1 mx-1" data-ans="landed">
+                            <button type="button" class="opt-btn px-2 py-0.5 rounded-lg border border-slate-300 bg-white font-medium" data-val="landed" onclick="selectVerb(this)">landed</button><span class="text-slate-400">/</span><button type="button" class="opt-btn px-2 py-0.5 rounded-lg border border-slate-300 bg-white font-medium" data-val="was landed" onclick="selectVerb(this)">was landed</button>
+                        </span>
+                        in the grounds of the Cypress Cove Nudist Resort &amp; Spa. Hodges
+                        <span class="vchoice inline-flex gap-1 mx-1" data-ans="was spotted">
+                            <button type="button" class="opt-btn px-2 py-0.5 rounded-lg border border-slate-300 bg-white font-medium" data-val="spotted" onclick="selectVerb(this)">spotted</button><span class="text-slate-400">/</span><button type="button" class="opt-btn px-2 py-0.5 rounded-lg border border-slate-300 bg-white font-medium" data-val="was spotted" onclick="selectVerb(this)">was spotted</button>
+                        </span>
+                        by police easily, as he was the only person wearing clothes.
+                    </p>
+                </div>
+
+                <!-- Story 2 -->
+                <div class="bg-sky-50 border border-sky-200 rounded-3xl p-6 sm:p-7 shadow-sm">
+                    <h3 class="font-extrabold text-sky-700 text-lg mb-3"><span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-sky-600 text-white text-xs me-2">2</span>The Apple iDiot</h3>
+                    <p class="text-slate-700 text-sm sm:text-base leading-loose">
+                        Last week in San Francisco, a woman had her iPhone stolen. A thief cycled up to her on the pavement,
+                        <span class="vchoice inline-flex gap-1 mx-1" data-ans="snatched">
+                            <button type="button" class="opt-btn px-2 py-0.5 rounded-lg border border-slate-300 bg-white font-medium" data-val="snatched" onclick="selectVerb(this)">snatched</button><span class="text-slate-400">/</span><button type="button" class="opt-btn px-2 py-0.5 rounded-lg border border-slate-300 bg-white font-medium" data-val="was snatched" onclick="selectVerb(this)">was snatched</button>
+                        </span>
+                        the iPhone out of her hands, and rode away. However, unknown to him, the woman worked for Apple and
+                        <span class="vchoice inline-flex gap-1 mx-1" data-ans="was demonstrating">
+                            <button type="button" class="opt-btn px-2 py-0.5 rounded-lg border border-slate-300 bg-white font-medium" data-val="was demonstrating" onclick="selectVerb(this)">was demonstrating</button><span class="text-slate-400">/</span><button type="button" class="opt-btn px-2 py-0.5 rounded-lg border border-slate-300 bg-white font-medium" data-val="was being demonstrated" onclick="selectVerb(this)">was being demonstrated</button>
+                        </span>
+                        the iPhone's new GPS tracking device to some customers. The tracker worked, and the thief
+                        <span class="vchoice inline-flex gap-1 mx-1" data-ans="was caught">
+                            <button type="button" class="opt-btn px-2 py-0.5 rounded-lg border border-slate-300 bg-white font-medium" data-val="caught" onclick="selectVerb(this)">caught</button><span class="text-slate-400">/</span><button type="button" class="opt-btn px-2 py-0.5 rounded-lg border border-slate-300 bg-white font-medium" data-val="was caught" onclick="selectVerb(this)">was caught</button>
+                        </span>
+                        a few minutes later.
+                    </p>
+                </div>
+
+                <!-- Story 3 -->
+                <div class="bg-emerald-50 border border-emerald-200 rounded-3xl p-6 sm:p-7 shadow-sm">
+                    <h3 class="font-extrabold text-emerald-700 text-lg mb-3"><span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-emerald-600 text-white text-xs me-2">3</span>Parlez-vous français?</h3>
+                    <p class="text-slate-700 text-sm sm:text-base leading-loose">
+                        The victim was hysterical when the Calgary police arrived at her house. A window
+                        <span class="vchoice inline-flex gap-1 mx-1" data-ans="had been broken">
+                            <button type="button" class="opt-btn px-2 py-0.5 rounded-lg border border-slate-300 bg-white font-medium" data-val="had broken" onclick="selectVerb(this)">had broken</button><span class="text-slate-400">/</span><button type="button" class="opt-btn px-2 py-0.5 rounded-lg border border-slate-300 bg-white font-medium" data-val="had been broken" onclick="selectVerb(this)">had been broken</button>
+                        </span>
+                        and her jewellery had gone. While the police officer was there, her French-speaking father
+                        <span class="vchoice inline-flex gap-1 mx-1" data-ans="called">
+                            <button type="button" class="opt-btn px-2 py-0.5 rounded-lg border border-slate-300 bg-white font-medium" data-val="called" onclick="selectVerb(this)">called</button><span class="text-slate-400">/</span><button type="button" class="opt-btn px-2 py-0.5 rounded-lg border border-slate-300 bg-white font-medium" data-val="was called" onclick="selectVerb(this)">was called</button>
+                        </span>.
+                        She explained to him, in French, that it was all a plan to get the insurance money. What she didn't know was that Officer Meharu speaks six languages, including French. She
+                        <span class="vchoice inline-flex gap-1 mx-1" data-ans="has been charged">
+                            <button type="button" class="opt-btn px-2 py-0.5 rounded-lg border border-slate-300 bg-white font-medium" data-val="has been charged" onclick="selectVerb(this)">has been charged</button><span class="text-slate-400">/</span><button type="button" class="opt-btn px-2 py-0.5 rounded-lg border border-slate-300 bg-white font-medium" data-val="has charged" onclick="selectVerb(this)">has charged</button>
+                        </span>
+                        with fraud.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- DRAG & DROP matching -->
+        <div class="flex flex-wrap items-center justify-between gap-4 bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm mb-6">
+            <div class="flex items-center gap-3 bg-slate-100 px-4 py-2 rounded-2xl border border-slate-200/80">
+                <div class="text-xs font-medium text-slate-500">Результат</div>
+                <div class="font-extrabold text-brand-600 text-sm"><span id="dd-score-val">0</span> / 3</div>
+            </div>
+            <div class="flex gap-2">
+                <button onclick="checkDrag()" class="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm rounded-xl transition shadow-sm hover:shadow active:scale-95">
+                    <i class="fa-solid fa-check me-2"></i>Проверить
+                </button>
+                <button onclick="resetDrag()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm rounded-xl transition active:scale-95">
+                    <i class="fa-solid fa-rotate-right me-2"></i>Сбросить
+                </button>
+            </div>
+        </div>
+
+        <section class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm mb-10">
+            <div class="mb-6 pb-4 border-b border-slate-100">
+                <span class="inline-block px-3 py-1 bg-brand-50 text-brand-700 rounded-lg text-xs font-bold tracking-wide uppercase mb-1">Задание 2</span>
+                <h2 class="text-xl font-bold text-slate-900">In which story was someone…?</h2>
+                <p class="text-xs text-slate-400 mt-1">Перетащи каждое описание к нужной истории (или нажми на описание, а потом на историю)</p>
+            </div>
+
+            <!-- chips pool -->
+            <div id="dd-pool" class="flex flex-wrap gap-3 mb-6 p-4 bg-slate-50 border-2 border-dashed border-slate-200 rounded-2xl min-h-[76px]">
+                <div class="dd-chip px-4 py-2.5 bg-white border-2 border-slate-300 rounded-xl font-semibold text-sm text-slate-700 shadow-sm" draggable="true" data-id="A"><span class="font-extrabold text-brand-600 me-1">A.</span>caught because of what they stole</div>
+                <div class="dd-chip px-4 py-2.5 bg-white border-2 border-slate-300 rounded-xl font-semibold text-sm text-slate-700 shadow-sm" draggable="true" data-id="B"><span class="font-extrabold text-brand-600 me-1">B.</span>caught because of what they were wearing</div>
+                <div class="dd-chip px-4 py-2.5 bg-white border-2 border-slate-300 rounded-xl font-semibold text-sm text-slate-700 shadow-sm" draggable="true" data-id="C"><span class="font-extrabold text-brand-600 me-1">C.</span>caught because of what they said</div>
+            </div>
+
+            <!-- slots -->
+            <div class="grid sm:grid-cols-3 gap-4">
+                <div class="dd-slot min-h-[110px] p-4 border-2 border-dashed border-slate-300 rounded-2xl bg-slate-50/50 flex flex-col gap-2" data-ans="B">
+                    <div class="text-xs font-bold uppercase tracking-wide text-lime-700">Story 1 · The telltale trousers</div>
+                </div>
+                <div class="dd-slot min-h-[110px] p-4 border-2 border-dashed border-slate-300 rounded-2xl bg-slate-50/50 flex flex-col gap-2" data-ans="A">
+                    <div class="text-xs font-bold uppercase tracking-wide text-sky-700">Story 2 · The Apple iDiot</div>
+                </div>
+                <div class="dd-slot min-h-[110px] p-4 border-2 border-dashed border-slate-300 rounded-2xl bg-slate-50/50 flex flex-col gap-2" data-ans="C">
+                    <div class="text-xs font-bold uppercase tracking-wide text-emerald-700">Story 3 · Parlez-vous français?</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EX A: rewrite in passive -->
+        <div class="flex flex-wrap items-center justify-between gap-4 bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm mb-6">
+            <div class="flex items-center gap-3 bg-slate-100 px-4 py-2 rounded-2xl border border-slate-200/80">
+                <div class="text-xs font-medium text-slate-500">Результат</div>
+                <div class="font-extrabold text-brand-600 text-sm"><span id="a-score-val">0</span> / 7</div>
+            </div>
+            <div class="flex gap-2">
+                <button onclick="checkExA()" class="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm rounded-xl transition shadow-sm hover:shadow active:scale-95">
+                    <i class="fa-solid fa-check me-2"></i>Проверить
+                </button>
+                <button onclick="resetExA()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm rounded-xl transition active:scale-95">
+                    <i class="fa-solid fa-rotate-right me-2"></i>Сбросить
+                </button>
+            </div>
+        </div>
+
+        <section class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm mb-10">
+            <div class="mb-6 pb-4 border-b border-slate-100">
+                <span class="inline-block px-3 py-1 bg-brand-50 text-brand-700 rounded-lg text-xs font-bold tracking-wide uppercase mb-1">Задание 3</span>
+                <h2 class="text-xl font-bold text-slate-900">Rewrite the sentence in the passive</h2>
+            </div>
+            <div class="space-y-4 text-sm sm:text-base">
+                <div class="p-4 rounded-2xl bg-slate-50/70">
+                    <p class="text-slate-500">The police caught the burglar immediately.</p>
+                    <p class="text-slate-700 mt-1">The burglar <span class="font-bold text-emerald-600 underline">was caught</span> immediately. <span class="text-xs text-slate-400">(пример)</span></p>
+                </div>
+                <div class="q-gap-row p-4 rounded-2xl hover:bg-slate-50/70 transition" data-ex="a">
+                    <p class="text-slate-500">1. Somebody has stolen my phone.</p>
+                    <p class="text-slate-700 mt-1">My phone <input type="text" class="gap-input px-2 py-1 border-2 border-slate-300 rounded-xl focus:border-brand-500 focus:outline-none transition text-sm font-medium bg-white w-56" data-ans="has been stolen" autocomplete="off">. <span class="feedback"></span></p>
+                </div>
+                <div class="q-gap-row p-4 rounded-2xl hover:bg-slate-50/70 transition" data-ex="a">
+                    <p class="text-slate-500">2. They are painting my house.</p>
+                    <p class="text-slate-700 mt-1">My house <input type="text" class="gap-input px-2 py-1 border-2 border-slate-300 rounded-xl focus:border-brand-500 focus:outline-none transition text-sm font-medium bg-white w-56" data-ans="is being painted" autocomplete="off">. <span class="feedback"></span></p>
+                </div>
+                <div class="q-gap-row p-4 rounded-2xl hover:bg-slate-50/70 transition" data-ex="a">
+                    <p class="text-slate-500">3. They'll hold a meeting to discuss the problem.</p>
+                    <p class="text-slate-700 mt-1">A meeting <input type="text" class="gap-input px-2 py-1 border-2 border-slate-300 rounded-xl focus:border-brand-500 focus:outline-none transition text-sm font-medium bg-white w-72" data-ans="will be held to discuss the problem" autocomplete="off">. <span class="feedback"></span></p>
+                </div>
+                <div class="q-gap-row p-4 rounded-2xl hover:bg-slate-50/70 transition" data-ex="a">
+                    <p class="text-slate-500">4. If they hadn't found the bomb, it would have exploded.</p>
+                    <p class="text-slate-700 mt-1">If the bomb <input type="text" class="gap-input px-2 py-1 border-2 border-slate-300 rounded-xl focus:border-brand-500 focus:outline-none transition text-sm font-medium bg-white w-80" data-ans="hadn't been found, it would have exploded||had not been found, it would have exploded" autocomplete="off">. <span class="feedback"></span></p>
+                </div>
+                <div class="q-gap-row p-4 rounded-2xl hover:bg-slate-50/70 transition" data-ex="a">
+                    <p class="text-slate-500">5. Miranda thinks someone was following her last night.</p>
+                    <p class="text-slate-700 mt-1">Miranda thinks she <input type="text" class="gap-input px-2 py-1 border-2 border-slate-300 rounded-xl focus:border-brand-500 focus:outline-none transition text-sm font-medium bg-white w-64" data-ans="was being followed last night" autocomplete="off">. <span class="feedback"></span></p>
+                </div>
+                <div class="q-gap-row p-4 rounded-2xl hover:bg-slate-50/70 transition" data-ex="a">
+                    <p class="text-slate-500">6. I hate somebody waking me up when I'm fast asleep.</p>
+                    <p class="text-slate-700 mt-1">I hate <input type="text" class="gap-input px-2 py-1 border-2 border-slate-300 rounded-xl focus:border-brand-500 focus:outline-none transition text-sm font-medium bg-white w-80" data-ans="being woken up when I'm fast asleep||being woken up when I am fast asleep" autocomplete="off">. <span class="feedback"></span></p>
+                </div>
+                <div class="q-gap-row p-4 rounded-2xl hover:bg-slate-50/70 transition" data-ex="a">
+                    <p class="text-slate-500">7. They're going to close the local police station.</p>
+                    <p class="text-slate-700 mt-1">The local police station <input type="text" class="gap-input px-2 py-1 border-2 border-slate-300 rounded-xl focus:border-brand-500 focus:outline-none transition text-sm font-medium bg-white w-64" data-ans="is going to be closed" autocomplete="off">. <span class="feedback"></span></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- EX B: have something done -->
+        <div class="flex flex-wrap items-center justify-between gap-4 bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm mb-6">
+            <div class="flex items-center gap-3 bg-slate-100 px-4 py-2 rounded-2xl border border-slate-200/80">
+                <div class="text-xs font-medium text-slate-500">Результат</div>
+                <div class="font-extrabold text-brand-600 text-sm"><span id="b-score-val">0</span> / 5</div>
+            </div>
+            <div class="flex gap-2">
+                <button onclick="checkExB()" class="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm rounded-xl transition shadow-sm hover:shadow active:scale-95">
+                    <i class="fa-solid fa-check me-2"></i>Проверить
+                </button>
+                <button onclick="resetExB()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm rounded-xl transition active:scale-95">
+                    <i class="fa-solid fa-rotate-right me-2"></i>Сбросить
+                </button>
+            </div>
+        </div>
+
+        <section class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm mb-10">
+            <div class="mb-6 pb-4 border-b border-slate-100">
+                <span class="inline-block px-3 py-1 bg-brand-50 text-brand-700 rounded-lg text-xs font-bold tracking-wide uppercase mb-1">Задание 4</span>
+                <h2 class="text-xl font-bold text-slate-900">Complete the second sentence using <i>have something done</i></h2>
+            </div>
+            <div class="space-y-4 text-sm sm:text-base">
+                <div class="p-4 rounded-2xl bg-slate-50/70">
+                    <p class="text-slate-500">I was mugged and my iPhone was stolen.</p>
+                    <p class="text-slate-700 mt-1">I was mugged and I <span class="font-bold text-emerald-600 underline">had my iPhone stolen</span>. <span class="text-xs text-slate-400">(пример)</span></p>
+                </div>
+                <div class="q-gap-row p-4 rounded-2xl hover:bg-slate-50/70 transition" data-ex="b">
+                    <p class="text-slate-500">1. Tim's social media account was hacked.</p>
+                    <p class="text-slate-700 mt-1">Tim <input type="text" class="gap-input px-2 py-1 border-2 border-slate-300 rounded-xl focus:border-brand-500 focus:outline-none transition text-sm font-medium bg-white w-72" data-ans="had his social media account hacked" autocomplete="off">. <span class="feedback"></span></p>
+                </div>
+                <div class="q-gap-row p-4 rounded-2xl hover:bg-slate-50/70 transition" data-ex="b">
+                    <p class="text-slate-500">2. Has someone ever snatched your bag?</p>
+                    <p class="text-slate-700 mt-1">Have you ever <input type="text" class="gap-input px-2 py-1 border-2 border-slate-300 rounded-xl focus:border-brand-500 focus:outline-none transition text-sm font-medium bg-white w-56" data-ans="had your bag snatched" autocomplete="off">? <span class="feedback"></span></p>
+                </div>
+                <div class="q-gap-row p-4 rounded-2xl hover:bg-slate-50/70 transition" data-ex="b">
+                    <p class="text-slate-500">3. They need to get someone to check the CCTV to make sure that it's working.</p>
+                    <p class="text-slate-700 mt-1">They <input type="text" class="gap-input px-2 py-1 border-2 border-slate-300 rounded-xl focus:border-brand-500 focus:outline-none transition text-sm font-medium bg-white w-96 max-w-full" data-ans="need to have the CCTV checked to make sure that it's working||need to have the CCTV checked to make sure that it is working" autocomplete="off">. <span class="feedback"></span></p>
+                </div>
+                <div class="q-gap-row p-4 rounded-2xl hover:bg-slate-50/70 transition" data-ex="b">
+                    <p class="text-slate-500">4. Someone took our photo in front of the Colosseum.</p>
+                    <p class="text-slate-700 mt-1">We <input type="text" class="gap-input px-2 py-1 border-2 border-slate-300 rounded-xl focus:border-brand-500 focus:outline-none transition text-sm font-medium bg-white w-80" data-ans="had our photo taken in front of the Colosseum" autocomplete="off">. <span class="feedback"></span></p>
+                </div>
+                <div class="q-gap-row p-4 rounded-2xl hover:bg-slate-50/70 transition" data-ex="b">
+                    <p class="text-slate-500">5. As a result of the burglary, they're going to pay someone to put in a safe.</p>
+                    <p class="text-slate-700 mt-1">As a result of the burglary, they <input type="text" class="gap-input px-2 py-1 border-2 border-slate-300 rounded-xl focus:border-brand-500 focus:outline-none transition text-sm font-medium bg-white w-64" data-ans="are going to have a safe put in||'re going to have a safe put in" autocomplete="off">. <span class="feedback"></span></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- EX C: formal rephrase -->
+        <div class="flex flex-wrap items-center justify-between gap-4 bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm mb-6">
+            <div class="flex items-center gap-3 bg-slate-100 px-4 py-2 rounded-2xl border border-slate-200/80">
+                <div class="text-xs font-medium text-slate-500">Результат</div>
+                <div class="font-extrabold text-brand-600 text-sm"><span id="c-score-val">0</span> / 5</div>
+            </div>
+            <div class="flex gap-2">
+                <button onclick="checkExC()" class="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm rounded-xl transition shadow-sm hover:shadow active:scale-95">
+                    <i class="fa-solid fa-check me-2"></i>Проверить
+                </button>
+                <button onclick="resetExC()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm rounded-xl transition active:scale-95">
+                    <i class="fa-solid fa-rotate-right me-2"></i>Сбросить
+                </button>
+            </div>
+        </div>
+
+        <section class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+            <div class="mb-6 pb-4 border-b border-slate-100">
+                <span class="inline-block px-3 py-1 bg-brand-50 text-brand-700 rounded-lg text-xs font-bold tracking-wide uppercase mb-1">Задание 5</span>
+                <h2 class="text-xl font-bold text-slate-900">Rephrase the sentence to make it more formal</h2>
+            </div>
+            <div class="space-y-4 text-sm sm:text-base">
+                <div class="p-4 rounded-2xl bg-slate-50/70">
+                    <p class="text-slate-500">People think the murderer is a woman.</p>
+                    <p class="text-slate-700 mt-1">It <span class="font-bold text-emerald-600 underline">is thought that</span> the murderer is a woman. <span class="text-xs text-slate-400">(пример)</span></p>
+                    <p class="text-slate-700 mt-1">The murderer <span class="font-bold text-emerald-600 underline">is thought to be</span> a woman.</p>
+                </div>
+                <div class="q-gap-row p-4 rounded-2xl hover:bg-slate-50/70 transition" data-ex="c">
+                    <p class="text-slate-500">1. Police believe the burglar is a local man.</p>
+                    <p class="text-slate-700 mt-1">The burglar <input type="text" class="gap-input px-2 py-1 border-2 border-slate-300 rounded-xl focus:border-brand-500 focus:outline-none transition text-sm font-medium bg-white w-64" data-ans="is believed to be a local man" autocomplete="off">. <span class="feedback"></span></p>
+                </div>
+                <div class="q-gap-row p-4 rounded-2xl hover:bg-slate-50/70 transition" data-ex="c">
+                    <p class="text-slate-500">2. People say the muggers are very dangerous.</p>
+                    <p class="text-slate-700 mt-1">It <input type="text" class="gap-input px-2 py-1 border-2 border-slate-300 rounded-xl focus:border-brand-500 focus:outline-none transition text-sm font-medium bg-white w-80" data-ans="is said that the muggers are very dangerous" autocomplete="off">. <span class="feedback"></span></p>
+                </div>
+                <div class="q-gap-row p-4 rounded-2xl hover:bg-slate-50/70 transition" data-ex="c">
+                    <p class="text-slate-500">3. Police think the robbers entered through an open window.</p>
+                    <p class="text-slate-700 mt-1">The robbers <input type="text" class="gap-input px-2 py-1 border-2 border-slate-300 rounded-xl focus:border-brand-500 focus:outline-none transition text-sm font-medium bg-white w-96 max-w-full" data-ans="are thought to have entered through an open window" autocomplete="off">. <span class="feedback"></span></p>
+                </div>
+                <div class="q-gap-row p-4 rounded-2xl hover:bg-slate-50/70 transition" data-ex="c">
+                    <p class="text-slate-500">4. Police say the murderer has disappeared.</p>
+                    <p class="text-slate-700 mt-1">It <input type="text" class="gap-input px-2 py-1 border-2 border-slate-300 rounded-xl focus:border-brand-500 focus:outline-none transition text-sm font-medium bg-white w-80" data-ans="is said that the murderer has disappeared" autocomplete="off">. <span class="feedback"></span></p>
+                </div>
+                <div class="q-gap-row p-4 rounded-2xl hover:bg-slate-50/70 transition" data-ex="c">
+                    <p class="text-slate-500">5. Lawyers expect that the trial will last three weeks.</p>
+                    <p class="text-slate-700 mt-1">The trial <input type="text" class="gap-input px-2 py-1 border-2 border-slate-300 rounded-xl focus:border-brand-500 focus:outline-none transition text-sm font-medium bg-white w-72" data-ans="is expected to last three weeks" autocomplete="off">. <span class="feedback"></span></p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="border-t border-slate-200 bg-white mt-10">
+        <div class="max-w-4xl mx-auto px-4 py-5 text-xs text-slate-500 flex items-center justify-between">
+            <span>English Lessons · The Passive</span>
+            <a href="index.html" class="font-semibold text-brand-600 hover:text-brand-700 transition">На главную</a>
+        </div>
+    </footer>
+
+    <script>
+        function cleanStr(str) {
+            return str.trim()
+                .toLowerCase()
+                .replace(/[.,!?'’]/g, '')
+                .replace(/\s+/g, ' ');
+        }
+
+        function answersOf(input) {
+            return input.dataset.ans.split('||').map(cleanStr);
+        }
+
+        function isRight(input) {
+            const val = cleanStr(input.value);
+            if (!val) return null;
+            return answersOf(input).includes(val);
+        }
+
+        // ===== Gap exercises (A, B, C) =====
+        function checkGapSection(exId, scoreId) {
+            let score = 0;
+            document.querySelectorAll(`.q-gap-row[data-ex="${exId}"]`).forEach(row => {
+                const input = row.querySelector('.gap-input');
+                const feedback = row.querySelector('.feedback');
+                input.classList.remove('input-correct', 'input-incorrect');
+                if (feedback) feedback.innerHTML = '';
+                const result = isRight(input);
+                if (result === true) {
+                    input.classList.add('input-correct');
+                    score++;
+                } else if (result === false) {
+                    input.classList.add('input-incorrect');
+                    if (feedback) {
+                        feedback.innerHTML = `<span class="incorrect-badge"><i class="fa-solid fa-xmark me-1"></i> (Правильно: ${input.dataset.ans.split('||')[0]})</span>`;
+                    }
+                }
+            });
+            document.getElementById(scoreId).textContent = score;
+        }
+
+        function resetGapSection(exId, scoreId) {
+            document.querySelectorAll(`.q-gap-row[data-ex="${exId}"]`).forEach(row => {
+                const input = row.querySelector('.gap-input');
+                input.value = '';
+                input.classList.remove('input-correct', 'input-incorrect');
+                const feedback = row.querySelector('.feedback');
+                if (feedback) feedback.innerHTML = '';
+            });
+            document.getElementById(scoreId).textContent = '0';
+        }
+
+        function checkExA() { checkGapSection('a', 'a-score-val'); }
+        function resetExA() { resetGapSection('a', 'a-score-val'); }
+        function checkExB() { checkGapSection('b', 'b-score-val'); }
+        function resetExB() { resetGapSection('b', 'b-score-val'); }
+        function checkExC() { checkGapSection('c', 'c-score-val'); }
+        function resetExC() { resetGapSection('c', 'c-score-val'); }
+
+        // ===== Stories: active or passive choice =====
+        function selectVerb(btn) {
+            const holder = btn.closest('.vchoice');
+            holder.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('selected', 'correct-opt', 'incorrect-opt'));
+            btn.classList.add('selected');
+        }
+
+        function checkStories() {
+            let score = 0;
+            document.querySelectorAll('.vchoice').forEach(holder => {
+                const target = holder.dataset.ans;
+                const buttons = holder.querySelectorAll('.opt-btn');
+                buttons.forEach(b => b.classList.remove('correct-opt', 'incorrect-opt'));
+                const selected = holder.querySelector('.opt-btn.selected');
+                buttons.forEach(b => {
+                    if (b.dataset.val === target && selected) b.classList.add('correct-opt');
+                });
+                if (selected) {
+                    if (selected.dataset.val === target) {
+                        score++;
+                    } else {
+                        selected.classList.add('incorrect-opt');
+                    }
+                }
+            });
+            document.getElementById('st-score-val').textContent = score;
+        }
+
+        function resetStories() {
+            document.querySelectorAll('.vchoice .opt-btn').forEach(b => b.classList.remove('selected', 'correct-opt', 'incorrect-opt'));
+            document.getElementById('st-score-val').textContent = '0';
+        }
+
+        // ===== Drag & drop matching =====
+        let dragChip = null;
+
+        function placeChip(slot, chip) {
+            const pool = document.getElementById('dd-pool');
+            const existing = slot.querySelector('.dd-chip');
+            if (existing && existing !== chip) pool.appendChild(existing);
+            slot.appendChild(chip);
+            document.querySelectorAll('.dd-chip').forEach(c => c.classList.remove('dd-selected'));
+        }
+
+        document.querySelectorAll('.dd-chip').forEach(chip => {
+            chip.addEventListener('dragstart', (e) => {
+                dragChip = chip;
+                e.dataTransfer.effectAllowed = 'move';
+                e.dataTransfer.setData('text/plain', chip.dataset.id);
+            });
+            chip.addEventListener('click', () => {
+                if (chip.classList.contains('dd-selected')) {
+                    chip.classList.remove('dd-selected');
+                } else {
+                    document.querySelectorAll('.dd-chip').forEach(c => c.classList.remove('dd-selected'));
+                    chip.classList.add('dd-selected');
+                }
+            });
+        });
+
+        document.querySelectorAll('.dd-slot').forEach(slot => {
+            slot.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                slot.classList.add('dd-over');
+            });
+            slot.addEventListener('dragleave', () => slot.classList.remove('dd-over'));
+            slot.addEventListener('drop', (e) => {
+                e.preventDefault();
+                slot.classList.remove('dd-over');
+                if (dragChip) {
+                    placeChip(slot, dragChip);
+                    dragChip = null;
+                }
+            });
+            slot.addEventListener('click', () => {
+                const selected = document.querySelector('.dd-chip.dd-selected');
+                if (selected) placeChip(slot, selected);
+            });
+        });
+
+        // drop back into the pool
+        const ddPool = document.getElementById('dd-pool');
+        ddPool.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            ddPool.classList.add('dd-over');
+        });
+        ddPool.addEventListener('dragleave', () => ddPool.classList.remove('dd-over'));
+        ddPool.addEventListener('drop', (e) => {
+            e.preventDefault();
+            ddPool.classList.remove('dd-over');
+            if (dragChip) {
+                ddPool.appendChild(dragChip);
+                dragChip = null;
+            }
+        });
+
+        function checkDrag() {
+            let score = 0;
+            document.querySelectorAll('.dd-slot').forEach(slot => {
+                slot.classList.remove('slot-correct', 'slot-incorrect');
+                const chip = slot.querySelector('.dd-chip');
+                if (!chip) return;
+                if (chip.dataset.id === slot.dataset.ans) {
+                    slot.classList.add('slot-correct');
+                    score++;
+                } else {
+                    slot.classList.add('slot-incorrect');
+                }
+            });
+            document.getElementById('dd-score-val').textContent = score;
+        }
+
+        function resetDrag() {
+            const pool = document.getElementById('dd-pool');
+            document.querySelectorAll('.dd-slot .dd-chip').forEach(chip => pool.appendChild(chip));
+            document.querySelectorAll('.dd-slot').forEach(slot => slot.classList.remove('slot-correct', 'slot-incorrect'));
+            document.querySelectorAll('.dd-chip').forEach(c => c.classList.remove('dd-selected'));
+            document.getElementById('dd-score-val').textContent = '0';
+        }
+
+        // While typing, only clear stale highlighting — answers are revealed by the check buttons
+        document.addEventListener('input', (e) => {
+            if (e.target.classList.contains('gap-input')) {
+                e.target.classList.remove('input-correct', 'input-incorrect');
+                const row = e.target.closest('.q-gap-row');
+                const feedback = row ? row.querySelector('.feedback') : null;
+                if (feedback) feedback.innerHTML = '';
+            }
+        });
+    </script>
+</body>
+</html>
