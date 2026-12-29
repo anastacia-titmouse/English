@@ -180,16 +180,17 @@
     </footer>
 
     <script>
-        // crop coordinates in feelings-src.png (953x434, circles 145x145)
+        // crop coordinates in feelings-src.png (953x434, crops 150x150, circle centered)
+        const CROP = 150;
         const CARDS = [
-            { word: 'happy',   translation: 'счастливый',     x: 47,  y: 2 },
-            { word: 'sad',     translation: 'грустный',       x: 285, y: 2 },
-            { word: 'hot',     translation: 'жарко',          x: 523, y: 2 },
-            { word: 'cold',    translation: 'холодно',        x: 761, y: 2 },
-            { word: 'hungry',  translation: 'голодный',       x: 47,  y: 213 },
-            { word: 'thirsty', translation: 'хочет пить',     x: 285, y: 213 },
-            { word: 'tired',   translation: 'уставший',       x: 523, y: 213 },
-            { word: 'angry',   translation: 'сердитый',       x: 761, y: 213 }
+            { word: 'happy',   translation: 'счастливый',     x: 78,  y: 1 },
+            { word: 'sad',     translation: 'грустный',       x: 304, y: 1 },
+            { word: 'hot',     translation: 'жарко',          x: 529, y: 1 },
+            { word: 'cold',    translation: 'холодно',        x: 746, y: 1 },
+            { word: 'hungry',  translation: 'голодный',       x: 76,  y: 211 },
+            { word: 'thirsty', translation: 'хочет пить',     x: 304, y: 211 },
+            { word: 'tired',   translation: 'уставший',       x: 527, y: 211 },
+            { word: 'angry',   translation: 'сердитый',       x: 741, y: 211 }
         ];
 
         let deck = [];
@@ -224,7 +225,7 @@
         function showCard() {
             const card = deck[0];
             const size = frontPicture.clientWidth || 160;
-            const S = size / 145;
+            const S = size / CROP;
             frontPicture.style.backgroundImage = "url('feelings-src.png')";
             frontPicture.style.backgroundRepeat = 'no-repeat';
             frontPicture.style.backgroundSize = `${953 * S}px ${434 * S}px`;
